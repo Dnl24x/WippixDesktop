@@ -240,6 +240,158 @@ html body .lock-screen .lock-customize-panel {
 }
 
 /* =========================================================================
+ * Dock & Control Centre redesign
+ * ========================================================================= */
+
+/* Dock: Tahoe proportions - more air, softer frost, tighter rim. */
+html body nav.dock,
+html body nav.dock.tahoe-dock,
+html body .desktop-shell .dock-area nav.dock,
+html body .desktop-shell .dock-area nav.dock.tahoe-dock {
+  padding: 10px 16px !important;
+  gap: 10px !important;
+  border-radius: 24px !important;
+}
+
+html body nav.dock .dock-app {
+  border-radius: 18px !important;
+}
+
+html body nav.dock .dock-divider {
+  height: 38px !important;
+  margin: 0 2px !important;
+  opacity: 0.5 !important;
+}
+
+/* Control Centre: compact Tahoe module column. */
+html body #controlCentre {
+  width: 340px !important;
+  gap: 12px !important;
+  right: 14px !important;
+  top: 40px !important;
+}
+
+/* The compat tile grid must stay hidden - display:grid was overriding [hidden]. */
+html body #controlCentre .control-tiles[hidden],
+html body #controlCentre [hidden].control-tiles {
+  display: none !important;
+}
+
+html body #controlCentre .tahoe-cc-top {
+  gap: 12px !important;
+}
+
+html body #controlCentre .tahoe-cc-col-left,
+html body #controlCentre .tahoe-cc-col-right {
+  gap: 10px !important;
+}
+
+/* Modules: rounded squares instead of full pills, Tahoe type scale. */
+html body #controlCentre .tahoe-cc-pill,
+html body #controlCentre .tahoe-cc-media,
+html body #controlCentre .tahoe-cc-slider,
+html body #controlCentre .tahoe-cc-circle,
+html body #controlCentre .tahoe-cc-foot button {
+  border-radius: 20px !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.26) !important;
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.22),
+    0 10px 30px -8px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.50),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+html body #controlCentre .tahoe-cc-pill {
+  height: 54px !important;
+  padding: 0 12px 0 10px !important;
+  gap: 10px !important;
+}
+
+html body #controlCentre .tahoe-cc-pill strong {
+  font-size: 12.5px !important;
+  letter-spacing: 0.01em !important;
+}
+
+html body #controlCentre .tahoe-cc-pill small {
+  font-size: 10.5px !important;
+  opacity: 0.75 !important;
+}
+
+html body #controlCentre .tahoe-cc-badge {
+  width: 30px !important;
+  height: 30px !important;
+}
+
+html body #controlCentre .tahoe-cc-media {
+  border-radius: 20px !important;
+  padding: 12px !important;
+}
+
+html body #controlCentre .tahoe-cc-circle {
+  width: 72px !important;
+  height: 54px !important;
+  border-radius: 20px !important;
+}
+
+html body #controlCentre .tahoe-cc-mid {
+  gap: 12px !important;
+}
+
+html body #controlCentre .tahoe-cc-slider {
+  padding: 12px 14px 14px !important;
+  gap: 10px !important;
+}
+
+html body #controlCentre .tahoe-cc-slider-head b {
+  font-size: 12.5px !important;
+}
+
+html body #controlCentre .tahoe-cc-slider-head output {
+  font-size: 11px !important;
+  opacity: 0.7 !important;
+}
+
+/* Thin macOS track with a round thumb instead of the fat iOS bar. */
+html body #controlCentre .tahoe-cc-slider-track input {
+  height: 10px !important;
+  border-radius: 999px !important;
+}
+
+html body #controlCentre .tahoe-cc-slider-track input::-webkit-slider-thumb {
+  width: 22px !important;
+  height: 22px !important;
+  margin-top: -6px !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(0, 0, 0, 0.12) !important;
+}
+
+html body #controlCentre .tahoe-cc-foot button {
+  height: 30px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  padding: 0 14px !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Light glass: dark type on the white panes, like macOS. */
+body.theme-light #controlCentre .tahoe-cc-pill strong,
+body.theme-light #controlCentre .tahoe-cc-pill small,
+body.theme-light #controlCentre .tahoe-cc-media-meta strong,
+body.theme-light #controlCentre .tahoe-cc-media-meta small,
+body.theme-light #controlCentre .tahoe-cc-slider-head b,
+body.theme-light #controlCentre .tahoe-cc-slider-head output,
+body.theme-light #controlCentre .tahoe-cc-foot button {
+  color: #16202f !important;
+}
+
+body.theme-light #controlCentre .tahoe-cc-slider-track input {
+  background: rgba(15, 23, 42, 0.22) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+/* =========================================================================
  * Kill switch for material rules that fight the system.
  * These selectors previously set blur(1-4px) or none on surfaces that are
  * meant to be glass, which produced the muddy, inconsistent look.
