@@ -1,0 +1,270 @@
+/* =========================================================================
+ * Wippix Glass System (v1)
+ * -------------------------------------------------------------------------
+ * Single owner of the Liquid Glass material. Loaded last in index.html so
+ * it supersedes the "wave" stylesheets that accumulated over time.
+ *
+ * Design goals (macOS Tahoe Liquid Glass, dark + light):
+ *   1. One material per elevation tier, not 185 competing blur rules.
+ *   2. Readable transparency: the wallpaper stays visible through panels.
+ *   3. A real specular response: bright top rim, dark bottom rim, soft
+ *      top-left sheen and a counter-light at the bottom-right.
+ *   4. Neutral tint. Colour comes from the wallpaper, not from blue paint.
+ *   5. No WebGL: this file cannot fix edge refraction, only the material.
+ * ========================================================================= */
+
+:root {
+  /* --- Material tokens ------------------------------------------------ */
+  --gs-blur-crystal: blur(18px) saturate(168%) brightness(1.05) contrast(1.02);
+  --gs-blur-elevated: blur(28px) saturate(160%) brightness(1.03) contrast(1.02);
+  --gs-blur-thin: blur(12px) saturate(150%) brightness(1.04);
+
+  --gs-tint-crystal: rgba(16, 20, 30, 0.26);
+  --gs-tint-elevated: rgba(18, 22, 32, 0.46);
+  --gs-tint-menu: rgba(20, 24, 34, 0.50);
+  --gs-tint-thin: rgba(16, 20, 30, 0.10);
+  --gs-tint-bar: rgba(10, 14, 22, 0.30);
+
+  --gs-sheen:
+    radial-gradient(130% 90% at 10% -10%, rgba(255, 255, 255, 0.22), transparent 48%),
+    radial-gradient(100% 80% at 95% 110%, rgba(255, 255, 255, 0.10), transparent 52%);
+
+  --gs-specular:
+    radial-gradient(170px 110px at var(--gs-mx, 14%) var(--gs-my, -4%),
+      rgba(255, 255, 255, 0.18), transparent 72%);
+
+  --gs-fill:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(255, 255, 255, 0.04) 44%,
+      rgba(255, 255, 255, 0.02) 70%,
+      rgba(255, 255, 255, 0.08) 100%);
+
+  --gs-fill-elevated:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.035) 46%,
+      rgba(255, 255, 255, 0.06) 100%);
+
+  --gs-edge: 0.5px solid rgba(255, 255, 255, 0.24);
+  --gs-edge-soft: 0.5px solid rgba(255, 255, 255, 0.18);
+
+  --gs-shadow-crystal:
+    0 0 0 0.5px rgba(0, 0, 0, 0.32),
+    0 18px 44px -10px rgba(0, 0, 0, 0.42),
+    0 4px 12px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+
+  --gs-shadow-elevated:
+    0 0 0 0.5px rgba(0, 0, 0, 0.38),
+    0 26px 60px -12px rgba(0, 0, 0, 0.52),
+    0 6px 18px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.46),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+
+  --gs-radius-pill: 999px;
+  --gs-radius-panel: 18px;
+  --gs-radius-window: 16px;
+
+  /* --- Re-point the Tahoe token set to the system --------------------- */
+  --lg27-crystal-bg: var(--gs-fill);
+  --lg27-crystal-hover-bg: var(--gs-fill);
+  --lg27-crystal-border: rgba(255, 255, 255, 0.30);
+  --lg27-crystal-shadow: var(--gs-shadow-crystal);
+  --lg27-crystal-blur: var(--gs-blur-crystal);
+
+  --lg27-elevated-bg: var(--gs-fill-elevated);
+  --lg27-elevated-border: rgba(255, 255, 255, 0.22);
+  --lg27-elevated-shadow: var(--gs-shadow-elevated);
+  --lg27-elevated-blur: var(--gs-blur-elevated);
+
+  --tahoe-glass-bg: var(--gs-fill);
+  --tahoe-glass-border: rgba(255, 255, 255, 0.30);
+  --tahoe-glass-shadow: var(--gs-shadow-crystal);
+  --tahoe-blur: var(--gs-blur-crystal);
+}
+
+/* Light glass: paper-white panes, darker rim, same structure. */
+body.theme-light {
+  --gs-tint-crystal: rgba(255, 255, 255, 0.34);
+  --gs-tint-elevated: rgba(255, 255, 255, 0.56);
+  --gs-tint-menu: rgba(255, 255, 255, 0.62);
+  --gs-tint-thin: rgba(255, 255, 255, 0.16);
+  --gs-tint-bar: rgba(10, 14, 22, 0.22);
+
+  --gs-fill:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.62) 0%,
+      rgba(255, 255, 255, 0.34) 46%,
+      rgba(255, 255, 255, 0.30) 72%,
+      rgba(255, 255, 255, 0.48) 100%);
+
+  --gs-fill-elevated:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.52) 50%,
+      rgba(255, 255, 255, 0.58) 100%);
+
+  --gs-edge: 0.5px solid rgba(255, 255, 255, 0.85);
+  --gs-edge-soft: 0.5px solid rgba(255, 255, 255, 0.70);
+
+  --gs-shadow-crystal:
+    0 0 0 0.5px rgba(15, 23, 42, 0.14),
+    0 18px 44px -10px rgba(15, 23, 42, 0.20),
+    0 4px 12px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.60),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.40);
+
+  --gs-shadow-elevated:
+    0 0 0 0.5px rgba(15, 23, 42, 0.18),
+    0 26px 60px -12px rgba(15, 23, 42, 0.28),
+    0 6px 18px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.70),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.50);
+
+  --lg27-crystal-border: rgba(255, 255, 255, 0.85);
+  --lg27-elevated-border: rgba(255, 255, 255, 0.72);
+}
+
+/* =========================================================================
+ * Tier 1 - Crystal: menubar, dock, widgets, control-centre pills, lock pills
+ * ========================================================================= */
+
+html body .topbar {
+  -webkit-backdrop-filter: var(--gs-blur-crystal) !important;
+  backdrop-filter: var(--gs-blur-crystal) !important;
+  background: var(--gs-fill), var(--gs-tint-bar) !important;
+  background-image: var(--gs-specular), var(--gs-sheen), var(--gs-fill) !important;
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset !important;
+}
+
+html body nav.dock,
+html body nav.dock.tahoe-dock,
+html body .desktop-shell .dock-area nav.dock,
+html body .desktop-shell .dock-area nav.dock.tahoe-dock {
+  -webkit-backdrop-filter: var(--gs-blur-crystal) !important;
+  backdrop-filter: var(--gs-blur-crystal) !important;
+  background: var(--gs-specular), var(--gs-sheen), var(--gs-fill), var(--gs-tint-crystal) !important;
+  border: var(--gs-edge) !important;
+  box-shadow: var(--gs-shadow-crystal) !important;
+  border-radius: 26px !important;
+}
+
+html body .dock .dock-app,
+html body .dock .dock-app.dock-bin,
+html body .dock .dock-app.start-menu-launcher {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html body .tahoe-widget,
+html body .desktop-widget,
+html body #widgetSidebar .widget-card {
+  -webkit-backdrop-filter: var(--gs-blur-crystal) !important;
+  backdrop-filter: var(--gs-blur-crystal) !important;
+  background: var(--gs-specular), var(--gs-sheen), var(--gs-fill), var(--gs-tint-crystal) !important;
+  border: var(--gs-edge) !important;
+  box-shadow: var(--gs-shadow-crystal) !important;
+}
+
+html body #controlCentre .control-tile,
+html body #controlCentre .control-slider,
+html body #widgetTray .widget-studio-item {
+  -webkit-backdrop-filter: var(--gs-blur-crystal) !important;
+  backdrop-filter: var(--gs-blur-crystal) !important;
+  background: var(--gs-specular), var(--gs-sheen), var(--gs-fill), var(--gs-tint-crystal) !important;
+  border: var(--gs-edge) !important;
+  box-shadow: var(--gs-shadow-crystal) !important;
+}
+
+html body #controlCentre .control-tile:hover {
+  background: var(--gs-specular), var(--gs-sheen), var(--gs-fill), rgba(255, 255, 255, 0.10) !important;
+}
+
+/* =========================================================================
+ * Tier 2 - Elevated: menus, spotlight, windows, notifications, settings
+ * ========================================================================= */
+
+html body #cometSystemMenu,
+html body #cometSystemMenu.comet-system-menu.glass-panel,
+html body #cometSystemMenu.lock-menu-open {
+  -webkit-backdrop-filter: var(--gs-blur-elevated) !important;
+  backdrop-filter: var(--gs-blur-elevated) !important;
+  background: var(--gs-specular), var(--gs-sheen), var(--gs-fill-elevated), var(--gs-tint-menu) !important;
+  border: var(--gs-edge-soft) !important;
+  box-shadow: var(--gs-shadow-elevated) !important;
+}
+
+html body .spotlight-modal,
+html body .notification-center,
+html body .start-menu,
+html body .icon-context-menu,
+html body #settingsBackdrop .settings-modal,
+html body #appWindowBackdrop .app-window,
+html body #appWindowBackdrop .app-window.comet-liquid-window {
+  -webkit-backdrop-filter: var(--gs-blur-elevated) !important;
+  backdrop-filter: var(--gs-blur-elevated) !important;
+  background: var(--gs-specular), var(--gs-sheen), var(--gs-fill-elevated), var(--gs-tint-elevated) !important;
+  border: var(--gs-edge-soft) !important;
+  box-shadow: var(--gs-shadow-elevated) !important;
+}
+
+/* Lock screen: keep the big clock clean, glass only on the pills. */
+html body .lock-screen .lock-status-toggle,
+html body #lockScreen #lockPowerButton,
+html body #lockScreen #lockAccountButton,
+html body .lock-screen .lock-account-menu,
+html body .lock-screen .lock-pin-panel,
+html body .lock-screen .lock-customize-panel {
+  -webkit-backdrop-filter: var(--gs-blur-crystal) !important;
+  backdrop-filter: var(--gs-blur-crystal) !important;
+  background: var(--gs-specular), var(--gs-sheen), var(--gs-fill), var(--gs-tint-crystal) !important;
+  border: var(--gs-edge) !important;
+  box-shadow: var(--gs-shadow-crystal) !important;
+}
+
+/* =========================================================================
+ * Kill switch for material rules that fight the system.
+ * These selectors previously set blur(1-4px) or none on surfaces that are
+ * meant to be glass, which produced the muddy, inconsistent look.
+ * ========================================================================= */
+
+html body .dock-app {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html body .topbar,
+  html body nav.dock,
+  html body .tahoe-widget,
+  html body #controlCentre .control-tile,
+  html body #cometSystemMenu,
+  html body .spotlight-modal,
+  html body .notification-center,
+  html body .start-menu,
+  html body #appWindowBackdrop .app-window {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: rgba(20, 25, 36, 0.92) !important;
+  }
+  body.theme-light .topbar,
+  body.theme-light nav.dock,
+  body.theme-light .tahoe-widget,
+  body.theme-light #controlCentre .control-tile,
+  body.theme-light #cometSystemMenu,
+  body.theme-light .spotlight-modal,
+  body.theme-light .notification-center,
+  body.theme-light .start-menu,
+  body.theme-light #appWindowBackdrop .app-window {
+    background: rgba(250, 250, 252, 0.96) !important;
+  }
+}
