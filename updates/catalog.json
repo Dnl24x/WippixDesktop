@@ -1,5 +1,23 @@
 [
   {
+    "version": "0.8.13",
+    "date": "2026-12-19",
+    "title": "Wippix Desktop 0.8.13 — Exact Figma iOS/macOS 27 Liquid Glass",
+    "summary": "Applied the exact crystal-clear Figma Liquid Glass material (node 2:2: 6% clear fill, dark hairline rim, and 8-layer curved specular inner bevels) directly to Control Centre, Desktop Widgets, Dock, and Menus.",
+    "sections": [
+      {
+        "title": "Exact Figma Liquid Glass Material",
+        "items": [
+          "Replaced the dark frosted card fills on Control Centre, Desktop Widgets, and Dock with the exact 1:1 Figma Liquid Glass recipe: crystal-clear rgba(248,248,248,0.06) body, dark outer hairline border, and all 8 curved inner specular & side meniscus shadows."
+        ]
+      }
+    ],
+    "notes": [
+      "Applied exact Figma Liquid Glass (vaqibzXNoqaQpDomDVPOt1 node 2:2) to Control Centre, Desktop Widgets, Dock, and Menus.",
+      "Removed conflicting pseudo-element rims so the pure 8-layer crystal glass shines cleanly."
+    ]
+  },
+  {
     "version": "0.8.12",
     "date": "2026-12-19",
     "title": "Wippix Desktop 0.8.12 — True Control Centre, Menu & Widget Glass Blur",

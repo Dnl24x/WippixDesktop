@@ -2084,3 +2084,129 @@ html body .tahoe-topbar .tahoe-app-menus {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
+
+
+/* =========================================================================
+ * v0.8.13 — EXACT Figma iOS/macOS 27 Liquid Glass Material
+ * Direct 1:1 port of vaqibzXNoqaQpDomDVPOt1 (node 2:2 "Glass"):
+ *   - Body: rgba(248, 248, 248, 0.06) (#f8f8f80f) crystal clear
+ *   - Outer rim: 1px solid rgba(0, 0, 0, 0.36) (#00000066)
+ *   - Exact 8-layer inner curved specular & meniscus box-shadow
+ * Applied directly to Control Centre, Desktop Widgets, and Dock!
+ * ========================================================================= */
+:root {
+  --figma-lg-bg: rgba(248, 248, 248, 0.06);
+  --figma-lg-border: 1px solid rgba(0, 0, 0, 0.36);
+  --figma-lg-shadow:
+    0px 10px 38px 0px rgba(0, 0, 0, 0.22),
+    inset 0px -5px 6px 0px rgba(255, 255, 255, 0.45),
+    inset 0px 5px 6px 0px rgba(255, 255, 255, 0.45),
+    inset 0px 9px 16px 0px rgba(255, 255, 255, 0.05),
+    inset 0px -20px 44px 0px rgba(255, 255, 255, 0.08),
+    inset -6px 0px 20px 0px rgba(0, 0, 0, 0.14),
+    inset 6px 0px 20px 0px rgba(0, 0, 0, 0.14),
+    inset 0px 2.2px 0px 0px rgba(255, 255, 255, 0.42),
+    inset 0px -2.2px 0px 0px rgba(255, 255, 255, 0.42);
+  --figma-lg-shadow-hover:
+    0px 12px 42px 0px rgba(0, 0, 0, 0.26),
+    inset 0px -6px 7px 0px rgba(255, 255, 255, 0.56),
+    inset 0px 6px 7px 0px rgba(255, 255, 255, 0.56),
+    inset 0px 10px 18px 0px rgba(255, 255, 255, 0.08),
+    inset 0px -22px 46px 0px rgba(255, 255, 255, 0.10),
+    inset -6px 0px 20px 0px rgba(0, 0, 0, 0.12),
+    inset 6px 0px 20px 0px rgba(0, 0, 0, 0.12),
+    inset 0px 2.4px 0px 0px rgba(255, 255, 255, 0.54),
+    inset 0px -2.4px 0px 0px rgba(255, 255, 255, 0.50);
+}
+
+/* 1. DOCK — exact Figma Liquid Glass */
+html body .desktop-shell .dock-area nav.dock.tahoe-dock {
+  background: var(--figma-lg-bg) !important;
+  border: var(--figma-lg-border) !important;
+  box-shadow: var(--figma-lg-shadow) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(195%) contrast(1.06) brightness(1.05) !important;
+  backdrop-filter: blur(10px) saturate(195%) contrast(1.06) brightness(1.05) !important;
+}
+
+/* 2. CONTROL CENTRE — exact Figma Liquid Glass on every pill, circle, media & slider card */
+html body #controlCentre.tahoe-cc .tahoe-cc-pill,
+html body #controlCentre.tahoe-cc .tahoe-cc-circle,
+html body #controlCentre.tahoe-cc .tahoe-cc-media,
+html body #controlCentre.tahoe-cc .tahoe-cc-slider,
+html body #controlCentre.tahoe-cc .tahoe-cc-foot button {
+  background: var(--figma-lg-bg) !important;
+  border: var(--figma-lg-border) !important;
+  box-shadow: var(--figma-lg-shadow) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(200%) contrast(1.06) brightness(1.05) !important;
+  backdrop-filter: blur(14px) saturate(200%) contrast(1.06) brightness(1.05) !important;
+  color: #ffffff !important;
+}
+
+html body #controlCentre.tahoe-cc .tahoe-cc-pill:hover,
+html body #controlCentre.tahoe-cc .tahoe-cc-circle:hover,
+html body #controlCentre.tahoe-cc .tahoe-cc-foot button:hover {
+  background: rgba(248, 248, 248, 0.12) !important;
+  box-shadow: var(--figma-lg-shadow-hover) !important;
+}
+
+html body #controlCentre.tahoe-cc .tahoe-cc-circle.active {
+  background: linear-gradient(180deg, rgba(46, 155, 255, 0.88) 0%, rgba(10, 132, 255, 0.86) 100%) !important;
+  border: var(--figma-lg-border) !important;
+  box-shadow: var(--figma-lg-shadow) !important;
+  color: #ffffff !important;
+}
+
+/* 3. DESKTOP WIDGETS — exact Figma Liquid Glass on Calendar, Weather, Reminders & placed widgets */
+html body #widgetSidebar .tahoe-widget,
+html body #widgetSidebar .tahoe-widget-weather,
+html body .placed-widget,
+html body .tahoe-edit-widgets-pill {
+  background: var(--figma-lg-bg) !important;
+  border: var(--figma-lg-border) !important;
+  box-shadow: var(--figma-lg-shadow) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(195%) contrast(1.06) brightness(1.05) !important;
+  backdrop-filter: blur(12px) saturate(195%) contrast(1.06) brightness(1.05) !important;
+}
+
+/* Remove conflicting pseudo-element rims so the pure Figma 8-layer shadow renders cleanly */
+html body #controlCentre.tahoe-cc .tahoe-cc-pill::before,
+html body #controlCentre.tahoe-cc .tahoe-cc-pill::after,
+html body #controlCentre.tahoe-cc .tahoe-cc-circle::before,
+html body #controlCentre.tahoe-cc .tahoe-cc-circle::after,
+html body #controlCentre.tahoe-cc .tahoe-cc-media::before,
+html body #controlCentre.tahoe-cc .tahoe-cc-media::after,
+html body #controlCentre.tahoe-cc .tahoe-cc-slider::before,
+html body #controlCentre.tahoe-cc .tahoe-cc-slider::after,
+html body #controlCentre.tahoe-cc .tahoe-cc-foot button::before,
+html body #controlCentre.tahoe-cc .tahoe-cc-foot button::after,
+html body #widgetSidebar .tahoe-widget::before,
+html body #widgetSidebar .tahoe-widget::after,
+html body .placed-widget::before,
+html body .placed-widget::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Crisp text legibility over clear Figma Liquid Glass */
+html body #controlCentre.tahoe-cc .tahoe-cc-copy strong,
+html body #controlCentre.tahoe-cc .tahoe-cc-copy small,
+html body #controlCentre.tahoe-cc .tahoe-cc-slider-head,
+html body #controlCentre.tahoe-cc .tahoe-cc-media-meta strong,
+html body #controlCentre.tahoe-cc .tahoe-cc-media-meta small,
+html body #controlCentre.tahoe-cc .tahoe-cc-foot button,
+html body #widgetSidebar .tahoe-widget {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.52), 0 0 2px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* 4. Menus (Wippix & File/Edit/View) — same Figma 8-layer rim with readable frost */
+html body #cometSystemMenu,
+html body #cometSystemMenu.comet-system-menu.glass-panel,
+html body .desktop-menubar-dropdown,
+html body #desktopContextMenu,
+html body .desktop-context-menu {
+  background: rgba(18, 24, 38, 0.42) !important;
+  border: var(--figma-lg-border) !important;
+  box-shadow: var(--figma-lg-shadow) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(200%) contrast(1.05) !important;
+  backdrop-filter: blur(22px) saturate(200%) contrast(1.05) !important;
+}

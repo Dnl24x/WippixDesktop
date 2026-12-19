@@ -1,7 +1,7 @@
 ; Wippix Desktop Skin installer
 #define MyAppName "Wippix Desktop"
 #ifndef MyAppVersion
-  #define MyAppVersion "0.8.12"
+  #define MyAppVersion "0.8.13"
 #endif
 #define MyAppPublisher "Dnl24x"
 
