@@ -1,5 +1,31 @@
 [
   {
+    "version": "0.8.9",
+    "date": "2026-12-19",
+    "title": "Wippix Desktop 0.8.9 — True Liquid Glass & Genie Minimise",
+    "summary": "Real Liquid Glass rim-light on Control Centre, Widgets and Dock, a refined Dock, macOS Genie minimise, and clearer widgets.",
+    "sections": [
+      {
+        "title": "True Liquid Glass Everywhere",
+        "items": ["Control Centre capsules, sliders, Now Playing, Desktop Widgets and the Dock now use the Figma Liquid Glass material: clear body, curved specular rim light and soft inner glows."]
+      },
+      {
+        "title": "Genie Minimise & Restore",
+        "items": ["Windows now funnel into their Dock icon when minimised and spring back out when restored, like macOS."]
+      },
+      {
+        "title": "Refined Dock & Widgets",
+        "items": ["Rounder, clearer Dock with consistent icon plates, and better text contrast and spacing in Widgets and Control Centre."]
+      }
+    ],
+    "notes": [
+      "Figma Liquid Glass rim light on Control Centre, Widgets and Dock.",
+      "macOS-style Genie minimise and restore animation.",
+      "Refined Dock shape, clearer glass and consistent icon plates.",
+      "Better widget and Control Centre text legibility."
+    ]
+  },
+  {
     "version": "0.8.8",
     "date": "2026-12-19",
     "title": "Wippix Desktop 0.8.8 — Authentic macOS 27 Liquid Glass & Expanding Dock Physics",

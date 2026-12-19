@@ -1469,3 +1469,203 @@ html body #lockScreen .lock-avatar {
   border: 1.5px solid rgba(255, 255, 255, 0.55) !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
 }
+
+
+/* =========================================================================
+ * v0.8.9 REFINEMENT — True Figma Liquid Glass (node 2:2): clear 6% body, dark
+ * hairline outline, curved white specular RIM light (bright top-left &
+ * bottom-right), soft inner glows — now on Control Centre, Widgets & Dock.
+ * Plus: macOS Genie minimise/restore, cleaner Dock, widget legibility.
+ * ========================================================================= */
+:root {
+  --lg27-crystal-bg:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0.07) 34%,
+      rgba(255, 255, 255, 0.04) 66%,
+      rgba(255, 255, 255, 0.17) 100%),
+    rgba(18, 24, 40, 0.10);
+  --lg27-crystal-hover-bg:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(255, 255, 255, 0.11) 40%,
+      rgba(255, 255, 255, 0.07) 66%,
+      rgba(255, 255, 255, 0.24) 100%),
+    rgba(18, 24, 40, 0.10);
+  --lg27-crystal-border: rgba(0, 0, 0, 0.26);
+  --lg27-crystal-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.26),
+    inset 0 9px 14px -9px rgba(255, 255, 255, 0.46),
+    inset 0 -9px 14px -9px rgba(255, 255, 255, 0.34),
+    inset 9px 0 18px -12px rgba(0, 0, 0, 0.18),
+    inset -9px 0 18px -12px rgba(0, 0, 0, 0.18);
+  --lg27-crystal-blur: blur(12px) saturate(205%) brightness(1.08);
+  --tahoe-font: "DM Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Plus Jakarta Sans", "Segoe UI Variable Text", system-ui, sans-serif;
+}
+
+body.theme-light {
+  --lg27-crystal-bg:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(255, 255, 255, 0.50) 40%,
+      rgba(255, 255, 255, 0.46) 64%,
+      rgba(255, 255, 255, 0.70) 100%);
+  --lg27-crystal-border: rgba(15, 23, 42, 0.10);
+}
+
+/* Curved specular rim light (the signature Liquid Glass edge) */
+.tahoe-cc-pill,
+.tahoe-cc-circle,
+.tahoe-cc-media,
+.tahoe-cc-slider,
+.tahoe-cc-foot button,
+.tahoe-widget,
+html body .placed-widget,
+.tahoe-edit-widgets-pill {
+  position: relative;
+  isolation: isolate;
+}
+
+.tahoe-cc-pill::before,
+.tahoe-cc-circle::before,
+.tahoe-cc-media::before,
+.tahoe-cc-slider::before,
+.tahoe-cc-foot button::before,
+.tahoe-widget::before,
+html body .placed-widget::before,
+html body .desktop-shell .dock-area nav.dock.tahoe-dock::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  padding: 1.6px !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(255, 255, 255, 0.30) 18%,
+    rgba(255, 255, 255, 0.05) 42%,
+    rgba(255, 255, 255, 0.05) 60%,
+    rgba(255, 255, 255, 0.38) 82%,
+    rgba(255, 255, 255, 0.92) 100%) !important;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
+  -webkit-mask-composite: xor !important;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0) !important;
+  mask-composite: exclude !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  inset: 0 !important;
+}
+
+/* Soft sheen under the rim — the "lens" highlight */
+.tahoe-cc-pill::after,
+.tahoe-cc-media::after,
+.tahoe-cc-slider::after,
+.tahoe-widget::after,
+html body .desktop-shell .dock-area nav.dock.tahoe-dock::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  background: radial-gradient(120% 80% at 18% -10%, rgba(255, 255, 255, 0.26), transparent 56%),
+              radial-gradient(90% 60% at 88% 112%, rgba(255, 255, 255, 0.14), transparent 60%) !important;
+  box-shadow: none !important;
+}
+
+body.theme-light .tahoe-cc-pill::before,
+body.theme-light .tahoe-cc-circle::before,
+body.theme-light .tahoe-cc-media::before,
+body.theme-light .tahoe-cc-slider::before,
+body.theme-light .tahoe-widget::before {
+  background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,.7) 40%, rgba(15,23,42,.08) 100%) !important;
+}
+
+.tahoe-cc-pill > *,
+.tahoe-cc-media > *,
+.tahoe-cc-slider > *,
+.tahoe-widget > * {
+  position: relative;
+  z-index: 3;
+}
+
+/* Legibility on bright wallpapers */
+.tahoe-cc-copy strong,
+.tahoe-cc-copy small,
+.tahoe-cc-slider-head,
+.tahoe-cc-media-meta,
+.tahoe-widget {
+  text-shadow: 0 1px 7px rgba(0, 0, 0, 0.34);
+}
+body.theme-light .tahoe-cc-copy strong,
+body.theme-light .tahoe-cc-copy small,
+body.theme-light .tahoe-widget { text-shadow: none; }
+
+.tahoe-widget { word-spacing: 0.12em; letter-spacing: 0; }
+.tahoe-rem-row span { letter-spacing: 0; word-spacing: 0.14em; font-weight: 520; }
+.tahoe-widget-weather,
+.tahoe-widget-calendar,
+.tahoe-widget-wide { background-blend-mode: normal; }
+
+/* ---- Dock refinement: cleaner, clearer, rounder, consistent plates ---- */
+html body .desktop-shell .dock-area nav.dock.tahoe-dock {
+  gap: 8px !important;
+  padding: 8px 14px !important;
+  border-radius: calc(var(--tahoe-dock-icon-size, 54px) * 0.48) !important;
+  border: 1px solid rgba(0, 0, 0, 0.24) !important;
+  background: var(--lg27-crystal-bg) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(200%) brightness(1.1) !important;
+  backdrop-filter: blur(14px) saturate(200%) brightness(1.1) !important;
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.34),
+    inset 0 10px 16px -10px rgba(255, 255, 255, 0.50),
+    inset 0 -10px 16px -10px rgba(255, 255, 255, 0.36) !important;
+}
+html body .desktop-shell .dock-area nav.dock.tahoe-dock .dock-apps { gap: 8px !important; }
+html body .desktop-shell .dock-area nav.dock.tahoe-dock .dock-app .windows-app-art,
+html body .desktop-shell .dock-area nav.dock.tahoe-dock .dock-app .wippix-icon {
+  border-radius: 23% !important;
+}
+html body .desktop-shell .dock-area nav.dock.tahoe-dock .dock-app img { border-radius: 23% !important; }
+html body .desktop-shell .dock-area nav.dock.tahoe-dock .dock-app:active { filter: brightness(0.82); }
+
+/* ---- macOS Genie minimise & restore (funnel clip + slide into dock icon) ---- */
+html body .app-window.is-minimizing {
+  transform: none !important;
+  opacity: 1 !important;
+  transition: none !important;
+  border-radius: 24px !important;
+  transform-origin: 50% 100% !important;
+  animation: tahoeGenieMin 0.58s cubic-bezier(0.55, 0.05, 0.75, 0.3) both !important;
+}
+@keyframes tahoeGenieMin {
+  0%   { translate: 0 0; scale: 1 1;
+         clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  30%  { translate: calc(var(--origin-x, 0px) * 0.10) calc(var(--origin-y, 0px) * 0.12); scale: 0.96 0.94;
+         clip-path: polygon(0 0, 100% 0, 93% 46%, 76% 100%, 24% 100%, 7% 46%); }
+  68%  { translate: calc(var(--origin-x, 0px) * 0.55) calc(var(--origin-y, 0px) * 0.60); scale: 0.55 0.5;
+         clip-path: polygon(8% 0, 92% 0, 66% 55%, 56% 100%, 44% 100%, 34% 55%); }
+  100% { translate: var(--origin-x, 0px) var(--origin-y, 0px); scale: var(--origin-scale-x, 0.1) var(--origin-scale-y, 0.1);
+         clip-path: polygon(40% 0, 60% 0, 51% 100%, 49% 100%); }
+}
+html body .app-window.is-origin-opening {
+  transform: none !important;
+  animation: tahoeGenieOpen 0.56s cubic-bezier(0.2, 0.9, 0.25, 1) both !important;
+}
+@keyframes tahoeGenieOpen {
+  0%   { translate: var(--origin-x, 0px) var(--origin-y, 0px); scale: var(--origin-scale-x, 0.1) var(--origin-scale-y, 0.1);
+         clip-path: polygon(40% 0, 60% 0, 51% 100%, 49% 100%); }
+  38%  { translate: calc(var(--origin-x, 0px) * 0.45) calc(var(--origin-y, 0px) * 0.4); scale: 0.55 0.5;
+         clip-path: polygon(8% 0, 92% 0, 66% 55%, 56% 100%, 44% 100%, 34% 55%); }
+  72%  { translate: 0 0; scale: 1.012 1.012;
+         clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  100% { translate: 0 0; scale: 1 1;
+         clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .app-window.is-minimizing,
+  html body .app-window.is-origin-opening { animation-duration: 0.01ms !important; }
+}
