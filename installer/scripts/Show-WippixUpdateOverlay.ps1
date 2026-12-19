@@ -67,33 +67,42 @@ try {
     $track.Controls.Add($fill)
 
     $startedAt = Get-Date
-    $sawHostStopped = $false
-    $progressVal = 12.0
+    # Shared state object: WinForms tick scriptblocks run in a child scope, so plain
+    # variables were re-created every tick (progress never moved past ~12%).
+    $state = @{ Progress = 4.0; SawHostStopped = $false; Done = $false }
 
     $timer = New-Object System.Windows.Forms.Timer
-    $timer.Interval = 50
+    $timer.Interval = 40
     $timer.Add_Tick({
         $elapsed = ((Get-Date) - $startedAt).TotalSeconds
         if ($form.Opacity -lt 1.0) {
             $form.Opacity = [Math]::Min(1.0, $form.Opacity + 0.12)
         }
-        if ($progressVal -lt 92.0) {
-            $progressVal += (92.0 - $progressVal) * 0.014
-            $fill.Width = [int]([Math]::Round(($progressVal / 100.0) * $track.Width))
-        }
 
-        if ($elapsed -ge 2.0) {
+        # Time-based estimate: ~70% in the first 12s, easing toward 95% while installing
+        $target = if ($state.SawHostStopped) { 96.0 } else { 70.0 }
+        $estimate = 95.0 * (1.0 - [Math]::Exp(-$elapsed / 7.0))
+        $goal = [Math]::Min($target, [Math]::Max($state.Progress, $estimate))
+        $state.Progress += ($goal - $state.Progress) * 0.18
+        if ($state.Done) { $state.Progress += (100.0 - $state.Progress) * 0.35 }
+        $fill.Width = [int][Math]::Max(6, [Math]::Round(($state.Progress / 100.0) * $track.Width))
+
+        if ($elapsed -ge 2.0 -and -not $state.Done) {
             $hosts = @(Get-Process -Name 'WippixDesktopHost' -ErrorAction SilentlyContinue)
             if ($hosts.Count -eq 0) {
-                $sawHostStopped = $true
-            } elseif ($sawHostStopped -and $elapsed -ge 5.0) {
-                $fill.Width = $track.Width
-                $timer.Stop()
-                $form.Close()
-                return
+                $state.SawHostStopped = $true
+            } elseif ($state.SawHostStopped -and $elapsed -ge 5.0) {
+                $state.Done = $true
+                $state.DoneAt = $elapsed
             }
         }
-        if ($elapsed -ge 45.0) {
+        if ($state.Done -and ($elapsed - $state.DoneAt) -ge 0.6) {
+            $fill.Width = $track.Width
+            $timer.Stop()
+            $form.Close()
+            return
+        }
+        if ($elapsed -ge 60.0) {
             $timer.Stop()
             $form.Close()
         }

@@ -42,11 +42,39 @@
       img.alt = "";
       img.draggable = false;
       img.onload = () => {
-        const w = img.naturalWidth || 48;
-        const h = img.naturalHeight || 48;
-        const ratio = w / Math.max(1, h);
-        if (ratio < 0.72 || ratio > 1.38) {
-          art.classList.add("has-squircle-plate");
+        /* macOS Tahoe icon normalisation: measure the real opaque artwork.
+         * Full-bleed squircle icons are scaled to a uniform size; small/odd-shaped
+         * Windows icons are placed on a consistent glass squircle plate. */
+        try {
+          const S = 64;
+          const c = document.createElement("canvas");
+          c.width = S; c.height = S;
+          const g = c.getContext("2d", { willReadFrequently: true });
+          g.drawImage(img, 0, 0, S, S);
+          const px = g.getImageData(0, 0, S, S).data;
+          let minX = S, minY = S, maxX = -1, maxY = -1, opaque = 0;
+          for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+            if (px[(y * S + x) * 4 + 3] > 40) {
+              opaque++;
+              if (x < minX) minX = x; if (x > maxX) maxX = x;
+              if (y < minY) minY = y; if (y > maxY) maxY = y;
+            }
+          }
+          if (maxX < 0) return;
+          const bw = (maxX - minX + 1) / S, bh = (maxY - minY + 1) / S;
+          const fill = opaque / ((maxX - minX + 1) * (maxY - minY + 1));
+          const coverage = Math.max(bw, bh);
+          // Treat as a proper app tile only if it is roughly square and densely filled
+          const isTile = Math.abs(bw - bh) < 0.12 && fill > 0.78 && coverage > 0.6;
+          if (isTile) {
+            const zoom = Math.min(1.35, 0.94 / coverage);
+            img.style.setProperty("transform", `scale(${zoom.toFixed(3)})`, "important");
+          } else {
+            art.classList.add("has-squircle-plate");
+          }
+        } catch {
+          const ratio = (img.naturalWidth || 48) / Math.max(1, img.naturalHeight || 48);
+          if (ratio < 0.72 || ratio > 1.38) art.classList.add("has-squircle-plate");
         }
       };
       img.onerror = () => { img.remove(); art.innerHTML = fallbackIcon(app.name); };

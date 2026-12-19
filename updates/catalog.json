@@ -1,5 +1,35 @@
 [
   {
+    "version": "0.8.10",
+    "date": "2026-12-19",
+    "title": "Wippix Desktop 0.8.10 — Real Liquid Glass Refraction",
+    "summary": "Real lens refraction ported from Wippix Launcher, a transparent macOS menu bar, readable Control Centre, uniform Dock icons, and fixes for the updater and Lock Screen.",
+    "sections": [
+      {
+        "title": "Real Liquid Glass Refraction",
+        "items": ["The Liquid Glass engine from Wippix Launcher now bends the wallpaper at the edges of the Dock, Control Centre and Widgets, like real Apple glass."]
+      },
+      {
+        "title": "macOS-style Menu Bar & Readable Control Centre",
+        "items": ["The menu bar no longer has a background — items float over your wallpaper like macOS. Control Centre now has a tinted glass body so text is easy to read."]
+      },
+      {
+        "title": "Uniform Dock Icons",
+        "items": ["Every Dock icon is now measured and sized the same; odd-shaped Windows icons sit on a matching glass squircle instead of a white box."]
+      },
+      {
+        "title": "Fixes",
+        "items": ["Update screen progress bar now actually moves.", "Removed the square tinted box behind Notification Centre on the Lock Screen."]
+      }
+    ],
+    "notes": [
+      "Real Liquid Glass refraction on Dock, Control Centre and Widgets (ported from Wippix Launcher).",
+      "Transparent macOS menu bar and readable Control Centre.",
+      "Uniform Dock icon sizes with glass squircle plates.",
+      "Fixed the stuck update progress bar and the Lock Screen notification box."
+    ]
+  },
+  {
     "version": "0.8.9",
     "date": "2026-12-19",
     "title": "Wippix Desktop 0.8.9 — True Liquid Glass & Genie Minimise",
