@@ -1797,3 +1797,269 @@ html body #lockScreen .lock-empty-notifications {
   -webkit-backdrop-filter: blur(18px) saturate(190%) !important;
   backdrop-filter: blur(18px) saturate(190%) !important;
 }
+
+
+/* =========================================================================
+ * v0.8.11 — Real Working WebView2 Liquid Glass (fixes 0px blur bug from SVG
+ * backdrop-filter, overrides glass-system.css load order, fixes Control Centre
+ * button overlap & readability, adds Liquid Glass to Wippix & File/Edit/View
+ * menus, and removes double Dock rim).
+ * ========================================================================= */
+
+/* 1. Top Bar: 100% transparent AND never creates a backdrop-root so child menus blur properly */
+html body header.topbar.tahoe-topbar,
+html body .topbar {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  isolation: auto !important;
+  filter: none !important;
+  transform: none !important;
+  will-change: auto !important;
+}
+
+/* 2. Wippix System Menu (#cometSystemMenu) + File/Edit/View/Go/Window/Help Dropdowns (.desktop-menubar-dropdown)
+ *    + Desktop Context Menus: Authentic frosted macOS 27 Liquid Glass with high readability */
+html body #cometSystemMenu,
+html body #cometSystemMenu.comet-system-menu.glass-panel,
+html body .desktop-menubar-dropdown,
+html body #desktopContextMenu,
+html body .desktop-context-menu,
+html body .wippix-item-menu {
+  z-index: 10120 !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 46%, rgba(255, 255, 255, 0.10) 100%),
+    rgba(22, 27, 40, 0.64) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 14px !important;
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.34),
+    0 22px 58px rgba(0, 0, 0, 0.46),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.54),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.20),
+    inset 0 12px 20px -10px rgba(255, 255, 255, 0.22) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(210%) brightness(1.06) !important;
+  backdrop-filter: blur(36px) saturate(210%) brightness(1.06) !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+  padding: 6px !important;
+}
+
+html body.theme-light #cometSystemMenu,
+html body.theme-light #cometSystemMenu.comet-system-menu.glass-panel,
+html body.theme-light .desktop-menubar-dropdown,
+html body.theme-light #desktopContextMenu,
+html body.theme-light .desktop-context-menu,
+html body.theme-light .wippix-item-menu {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(242, 246, 254, 0.78) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.94) !important;
+  box-shadow:
+    0 0 0 0.5px rgba(15, 23, 42, 0.12),
+    0 18px 48px rgba(15, 23, 42, 0.20),
+    inset 0 1.5px 0 #ffffff !important;
+  color: #0f172a !important;
+}
+
+html body .desktop-menubar-dropdown::before,
+html body #cometSystemMenu::before {
+  display: none !important;
+}
+
+html body .desktop-menubar-dropdown .desktop-menubar-item {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  height: 28px !important;
+  padding: 0 10px !important;
+  border-radius: 7px !important;
+  font-size: 13px !important;
+  font-weight: 520 !important;
+  color: inherit !important;
+}
+
+html body .desktop-menubar-dropdown .desktop-menubar-heading {
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  padding: 4px 10px 3px !important;
+  opacity: 0.62 !important;
+}
+
+/* 3. Control Centre: Fix overlapping buttons, restore real creamy 30px Liquid Glass blur & thick Tahoe sliders */
+html body #controlCentre.tahoe-cc {
+  width: 318px !important;
+  padding: 0 !important;
+  gap: 10px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html body #controlCentre.tahoe-cc .tahoe-cc-top {
+  display: grid !important;
+  grid-template-columns: 154px 154px !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+html body #controlCentre.tahoe-cc .tahoe-cc-col-left,
+html body #controlCentre.tahoe-cc .tahoe-cc-col-right {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+}
+
+html body #controlCentre.tahoe-cc .tahoe-cc-pair {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+html body #controlCentre.tahoe-cc .tahoe-cc-mid {
+  display: grid !important;
+  grid-template-columns: 52px 52px 1fr !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+html body #controlCentre.tahoe-cc .tahoe-cc-pill,
+html body #controlCentre.tahoe-cc .tahoe-cc-circle,
+html body #controlCentre.tahoe-cc .tahoe-cc-media,
+html body #controlCentre.tahoe-cc .tahoe-cc-slider,
+html body #controlCentre.tahoe-cc .tahoe-cc-foot button {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.05) 48%, rgba(255, 255, 255, 0.12) 100%),
+    rgba(22, 27, 42, 0.56) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.28),
+    0 14px 38px rgba(0, 0, 0, 0.36),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.56),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 10px 16px -8px rgba(255, 255, 255, 0.26) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(210%) brightness(1.06) !important;
+  backdrop-filter: blur(32px) saturate(210%) brightness(1.06) !important;
+  color: #ffffff !important;
+}
+
+html body.theme-light #controlCentre.tahoe-cc .tahoe-cc-pill,
+html body.theme-light #controlCentre.tahoe-cc .tahoe-cc-circle,
+html body.theme-light #controlCentre.tahoe-cc .tahoe-cc-media,
+html body.theme-light #controlCentre.tahoe-cc .tahoe-cc-slider,
+html body.theme-light #controlCentre.tahoe-cc .tahoe-cc-foot button {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(242, 246, 254, 0.74) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.94) !important;
+  box-shadow:
+    0 0 0 0.5px rgba(15, 23, 42, 0.10),
+    0 12px 32px rgba(15, 23, 42, 0.16),
+    inset 0 1.5px 0 #ffffff !important;
+  color: #0f172a !important;
+}
+
+html body #controlCentre.tahoe-cc .tahoe-cc-pill {
+  width: 100% !important;
+  height: 52px !important;
+  padding: 0 12px 0 9px !important;
+  border-radius: 999px !important;
+  box-sizing: border-box !important;
+}
+
+html body #controlCentre.tahoe-cc .tahoe-cc-circle {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 52px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  box-sizing: border-box !important;
+}
+
+html body #controlCentre.tahoe-cc .tahoe-cc-media {
+  width: 100% !important;
+  height: 114px !important;
+  border-radius: 24px !important;
+  box-sizing: border-box !important;
+}
+
+html body #controlCentre.tahoe-cc .tahoe-cc-slider {
+  width: 100% !important;
+  padding: 11px 14px 13px !important;
+  border-radius: 22px !important;
+  box-sizing: border-box !important;
+}
+
+html body #controlCentre.tahoe-cc .tahoe-cc-slider-track input[type="range"] {
+  height: 20px !important;
+  border-radius: 999px !important;
+  background:
+    linear-gradient(90deg,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(255, 255, 255, 0.94) var(--tahoe-slider-pct, 75%),
+      rgba(0, 0, 0, 0.30) var(--tahoe-slider-pct, 75%),
+      rgba(0, 0, 0, 0.30) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+}
+
+html body #controlCentre.tahoe-cc .tahoe-cc-slider-track input[type="range"]::-webkit-slider-thumb {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32) !important;
+}
+
+html body #controlCentre.tahoe-cc .tahoe-cc-pill::before,
+html body #controlCentre.tahoe-cc .tahoe-cc-circle::before,
+html body #controlCentre.tahoe-cc .tahoe-cc-media::before,
+html body #controlCentre.tahoe-cc .tahoe-cc-slider::before,
+html body #controlCentre.tahoe-cc .tahoe-cc-foot button::before {
+  padding: 1px !important;
+}
+
+/* 4. Live Desktop Widgets: real creamy Liquid Glass blur + legible text */
+html body #widgetSidebar .tahoe-widget {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 46%, rgba(255, 255, 255, 0.14) 100%),
+    rgba(22, 28, 44, 0.34) !important;
+  border: 1px solid rgba(255, 255, 255, 0.30) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(210%) brightness(1.06) !important;
+  backdrop-filter: blur(26px) saturate(210%) brightness(1.06) !important;
+}
+
+html body #widgetSidebar .tahoe-widget::before {
+  padding: 1px !important;
+}
+
+/* 5. Dock: Single clean Liquid Glass rim (no double border!), real 24px blur, matched icon sizes */
+html body .desktop-shell .dock-area nav.dock.tahoe-dock {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 46%, rgba(255, 255, 255, 0.15) 100%),
+    rgba(24, 30, 44, 0.24) !important;
+  border: 1px solid rgba(255, 255, 255, 0.34) !important;
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.24),
+    0 18px 46px rgba(0, 0, 0, 0.36),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 10px 18px -10px rgba(255, 255, 255, 0.32) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(215%) brightness(1.08) !important;
+  backdrop-filter: blur(24px) saturate(215%) brightness(1.08) !important;
+}
+
+html body .desktop-shell .dock-area nav.dock.tahoe-dock::before,
+html body .desktop-shell .dock-area nav.dock.tahoe-dock::after {
+  display: none !important;
+  content: none !important;
+}
+
+html body .desktop-shell .dock-area nav.dock.tahoe-dock #startMenuButton img {
+  transform: scale(1.14) !important;
+}

@@ -1,5 +1,36 @@
 [
   {
+    "version": "0.8.11",
+    "date": "2026-12-19",
+    "title": "Wippix Desktop 0.8.11 — Fixed Liquid Glass Blur, Control Centre & Menus",
+    "summary": "Restored true hardware-accelerated Liquid Glass blur on Dock, Control Centre, Widgets, Wippix System Menu, and File/Edit/View dropdowns; fixed overlapping Control Centre toggles and double Dock border.",
+    "sections": [
+      {
+        "title": "Restored True Liquid Glass Blur Everywhere",
+        "items": [
+          "Removed the SVG backdrop-filter script that caused WebView2 to drop blur to 0px, restoring silky 24–36px hardware Liquid Glass blur across the Dock, Control Centre, Live Widgets, Wippix System Menu, and File/Edit/View/Go/Window/Help dropdowns."
+        ]
+      },
+      {
+        "title": "Fixed Control Centre Overlap & Readability",
+        "items": [
+          "Resolved stylesheet conflicts with glass-system.css so Appearance, Night Shift, Mute, Screenshot, and Focus no longer overlap, added readable frosted glass backing behind every module, and restored thick macOS Tahoe capsule Display & Sound sliders."
+        ]
+      },
+      {
+        "title": "Refined Dock Rim & Icon Matching",
+        "items": [
+          "Removed the double Dock outline for a single crisp specular Liquid Glass edge and matched Finder & Bin icon scale to the rest of the Dock."
+        ]
+      }
+    ],
+    "notes": [
+      "Fixed the 0px blur bug so Liquid Glass blur actually renders on Dock, Control Centre, Widgets, Wippix menu, and File/Edit/View dropdowns.",
+      "Fixed overlapping buttons in Control Centre and made every module crisp and readable over desktop icons.",
+      "Removed the double rim on the Dock and balanced Finder & Bin icon sizes."
+    ]
+  },
+  {
     "version": "0.8.10",
     "date": "2026-12-19",
     "title": "Wippix Desktop 0.8.10 — Real Liquid Glass Refraction",
