@@ -1,5 +1,23 @@
 [
   {
+    "version": "0.8.12",
+    "date": "2026-12-19",
+    "title": "Wippix Desktop 0.8.12 — True Control Centre, Menu & Widget Glass Blur",
+    "summary": "Fixed the Chromium backdrop-root bug in glass.js and Control Centre animations that blocked frosted Liquid Glass blur behind Control Centre pills, Widgets, and Top Bar menus.",
+    "sections": [
+      {
+        "title": "Fixed Chromium Backdrop-Root Blur Blocker",
+        "items": [
+          "Neutralised the runtime 1px backdrop-filter and transform animation on parent containers (#controlCentre, #widgetSidebar, header.topbar) so every Control Centre pill, slider, Widget, and File/Edit/View dropdown now genuinely blurs the wallpaper and icons behind it."
+        ]
+      }
+    ],
+    "notes": [
+      "Fixed glass.js runtime style injection and parent transform animation that blocked backdrop-filter blur behind Control Centre, Widgets, and Top Bar menus.",
+      "Cache-busted glass.js so WebView2 loads the clean version immediately."
+    ]
+  },
+  {
     "version": "0.8.11",
     "date": "2026-12-19",
     "title": "Wippix Desktop 0.8.11 — Fixed Liquid Glass Blur, Control Centre & Menus",

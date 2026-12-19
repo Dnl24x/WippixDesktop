@@ -2063,3 +2063,24 @@ html body .desktop-shell .dock-area nav.dock.tahoe-dock::after {
 html body .desktop-shell .dock-area nav.dock.tahoe-dock #startMenuButton img {
   transform: scale(1.14) !important;
 }
+
+
+/* =========================================================================
+ * v0.8.12 — Remove ALL Chromium backdrop-roots on parent containers
+ * (#controlCentre.tahoe-cc, #widgetSidebar, header.topbar, .top-cluster) so
+ * child Liquid Glass modules ALWAYS blur desktop icons & wallpaper behind them!
+ * ========================================================================= */
+html body #controlCentre.tahoe-cc,
+html body aside#widgetSidebar.tahoe-desktop-widgets,
+html body header.topbar.tahoe-topbar,
+html body .tahoe-topbar .tahoe-top-left,
+html body .tahoe-topbar .tahoe-top-right,
+html body .tahoe-topbar .tahoe-app-menus {
+  animation: none !important;
+  transform: none !important;
+  filter: none !important;
+  isolation: auto !important;
+  will-change: auto !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}

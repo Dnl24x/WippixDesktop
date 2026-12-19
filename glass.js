@@ -617,7 +617,7 @@
       .start-menu > canvas.comet-optical-glass {
         position:absolute;inset:0;z-index:-1;width:100%;height:100%;display:block;pointer-events:none;
       }
-      #controlCentre {
+      #controlCentre:not(.tahoe-cc) {
         isolation:isolate;
         overflow:hidden;
         background:
@@ -726,7 +726,7 @@
         backdrop-filter:none;
       }
       #controlCentre .control-slider input {accent-color:#e0f2ff}
-      #controlCentre input[type="range"],
+      #controlCentre:not(.tahoe-cc) input[type="range"],
       #settingsBackdrop input[type="range"] {
         -webkit-appearance:none;
         appearance:none;
@@ -742,11 +742,11 @@
         accent-color:#f1f8ff;
         cursor:pointer;
       }
-      #controlCentre input[type="range"]::-webkit-slider-runnable-track,
+      #controlCentre:not(.tahoe-cc) input[type="range"]::-webkit-slider-runnable-track,
       #settingsBackdrop input[type="range"]::-webkit-slider-runnable-track {
         height:6px;border:0;border-radius:999px;background:transparent;
       }
-      #controlCentre input[type="range"]::-webkit-slider-thumb,
+      #controlCentre:not(.tahoe-cc) input[type="range"]::-webkit-slider-thumb,
       #settingsBackdrop input[type="range"]::-webkit-slider-thumb {
         -webkit-appearance:none;
         width:16px;height:16px;margin-top:-5px;border:1px solid rgba(255,255,255,.8);border-radius:50%;
