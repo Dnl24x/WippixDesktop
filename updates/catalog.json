@@ -1,5 +1,24 @@
 [
   {
+    "version": "0.8.14",
+    "date": "2026-12-20",
+    "title": "Wippix Desktop 0.8.14 — Christmas Edition & Wippix Connect",
+    "summary": "Added Christmas Edition (60fps snowfall, frosted holiday glow lights, Christmas Aurora wallpaper) and Wippix Connect for real-time bidirectional messaging & pings between Wippix Launcher and Wippix Desktop.",
+    "sections": [
+      {
+        "title": "Christmas Edition & Wippix Connect",
+        "items": [
+          "Added 60fps falling snowfall overlay, frosted holiday glow lights, and 1-click Christmas Aurora wallpaper.",
+          "Added Wippix Connect (Phone <-> Desktop) in the menu bar with pairing code, real-time messaging, and Ping Phone."
+        ]
+      }
+    ],
+    "notes": [
+      "Added Christmas Edition snowfall, holiday glow lights, and Christmas Aurora wallpaper.",
+      "Added Wippix Connect real-time messaging & ping bridge with Wippix Launcher."
+    ]
+  },
+  {
     "version": "0.8.13",
     "date": "2026-12-19",
     "title": "Wippix Desktop 0.8.13 — Exact Figma iOS/macOS 27 Liquid Glass",

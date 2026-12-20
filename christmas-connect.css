@@ -1,0 +1,333 @@
+/* Wippix Desktop v0.8.14 — Christmas Edition + Wippix Connect Liquid Glass UI */
+
+#wippixSnowCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.wippix-christmas-snow #wippixSnowCanvas {
+  opacity: 1;
+}
+
+#wippixChristmasLights {
+  position: fixed;
+  top: 28px;
+  left: 0;
+  right: 0;
+  height: 22px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  pointer-events: none;
+  z-index: 46;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+html.wippix-christmas-lights #wippixChristmasLights {
+  opacity: 1;
+}
+
+.wippix-holiday-bulb {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bulb-color, #7dd3fc);
+  box-shadow: 0 0 12px 3px var(--bulb-color, #7dd3fc), 0 0 2px #fff;
+  animation: wippixBulbTwinkle 2.8s ease-in-out infinite alternate;
+  animation-delay: var(--bulb-delay, 0s);
+}
+
+@keyframes wippixBulbTwinkle {
+  0% { opacity: 0.42; transform: scale(0.88); }
+  100% { opacity: 0.96; transform: scale(1.12); }
+}
+
+/* Menu bar quick pills for Christmas & Wippix Connect */
+.wippix-menubar-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 0.5px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.wippix-menubar-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.20);
+  transform: translateY(-0.5px);
+}
+
+.wippix-menubar-pill-btn.active {
+  background: rgba(56, 189, 248, 0.28);
+  border-color: rgba(125, 211, 252, 0.55);
+}
+
+/* Floating Liquid Glass Wippix Connect + Christmas Panel */
+.wippix-connect-drawer {
+  position: fixed;
+  top: 42px;
+  right: 16px;
+  width: 372px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 96px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 26px;
+  background: rgba(16, 22, 36, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  color: #fff;
+  z-index: 9500;
+  opacity: 0;
+  transform: translateY(-10px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wippix-connect-drawer.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.wippix-connect-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.wippix-connect-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wippix-connect-title strong {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.wippix-connect-title span {
+  font-size: 11px;
+  color: #7dd3fc;
+  font-weight: 500;
+}
+
+.wippix-connect-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 0.5px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.wippix-connect-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.wippix-connect-tab {
+  flex: 1;
+  height: 30px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.wippix-connect-tab.active {
+  background: rgba(255, 255, 255, 0.20);
+  color: #fff;
+}
+
+.wippix-pair-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 0.6px solid rgba(255, 255, 255, 0.18);
+}
+
+.wippix-pair-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wippix-pair-input {
+  flex: 1;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 12px;
+  border: 0.8px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.24);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  outline: none;
+}
+
+.wippix-btn-primary {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: none;
+  background: #0a84ff;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wippix-btn-soft {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 0.6px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wippix-chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 170px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 4px 2px;
+}
+
+.wippix-chat-bubble {
+  max-width: 84%;
+  padding: 9px 12px;
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.38;
+  word-break: break-word;
+}
+
+.wippix-chat-bubble.from-desktop {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #0a84ff, #0066dd);
+  border-bottom-right-radius: 5px;
+}
+
+.wippix-chat-bubble.from-phone {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.16);
+  border: 0.6px solid rgba(255, 255, 255, 0.24);
+  border-bottom-left-radius: 5px;
+}
+
+.wippix-chat-meta {
+  display: block;
+  font-size: 10px;
+  opacity: 0.72;
+  margin-bottom: 2px;
+}
+
+.wippix-chat-compose {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.wippix-chat-input {
+  flex: 1;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 0.8px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.11);
+  color: #fff;
+  font-size: 13px;
+  outline: none;
+}
+
+.wippix-christmas-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 0.6px solid rgba(255, 255, 255, 0.16);
+}
+
+.wippix-christmas-toggle-row strong {
+  display: block;
+  font-size: 13px;
+}
+
+.wippix-christmas-toggle-row small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+.wippix-connect-toast {
+  position: fixed;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(12, 18, 30, 0.82);
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wippix-connect-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
