@@ -256,10 +256,12 @@
           '<div class="onboarding-bg-grid" role="group" aria-label="Background choice">' +
             (hasWinBg ? '<button type="button" class="bg-choice selected" data-bg-choice="windows"><strong>Windows 11</strong><small>Current desktop</small></button>' : '') +
             '<button type="button" class="bg-choice' + (!hasWinBg ? ' selected' : '') + '" data-bg-choice="silver"><strong>Silver Waves</strong><small>Liquid Glass</small></button>' +
+            '<button type="button" class="bg-choice" data-bg-choice="christmas"><strong>❄️ Christmas Aurora</strong><small>Winter 2026</small></button>' +
             '<button type="button" class="bg-choice" data-bg-choice="midnight"><strong>Midnight</strong><small>Deep aurora</small></button>' +
             '<label class="bg-choice bg-choice-upload"><strong>Custom photo</strong><small>Pick image</small><input id="setupCustomBg" type="file" accept="image/*" hidden></label>' +
           '</div>' +
           '<div class="setup-v2-toggles">' +
+            '<label class="onboarding-lock-choice"><input id="setupChristmasMode" type="checkbox" checked><span><strong>❄️ Christmas Edition (Snowfall &amp; Holiday Lights)</strong><small>Turn festive snowfall and holiday glow on or off anytime.</small></span></label>' +
             '<label class="onboarding-lock-choice"><input id="setupTodTint" type="checkbox" checked><span><strong>Dynamic Time-of-Day tinting</strong><small>Subtly adapts wallpaper lighting from dawn to night.</small></span></label>' +
             '<label class="onboarding-lock-choice"><input id="setupLockScreen" type="checkbox" checked><span><strong>Wippix Liquid Glass Lock Screen</strong><small>Show the Wippix lock screen on startup and after Windows unlock.</small></span></label>' +
             '<label class="onboarding-lock-choice"><input id="setupMinimizeOpen" type="checkbox" checked><span><strong>Minimize open windows on start</strong><small>Reveals your clean desktop while keeping open apps in the dock.</small></span></label>' +
@@ -453,6 +455,8 @@
       }
 
       applyPreferences({ ...setup, customWallpaperDataUri: activeBgUri });
+      const xmasEnabled = $("#setupChristmasMode", wizard)?.checked !== false;
+      window.applyWippixChristmasSettings?.(xmasEnabled, xmasEnabled, wallpaperChoice === "christmas");
       const todEnabled = $("#setupTodTint", wizard)?.checked !== false;
       window.WippixWindowsSync?.setTimeOfDayTint?.(todEnabled);
       window.WippixWindowsSync?.setIconPlacement?.(iconPlacement, true);

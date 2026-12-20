@@ -423,14 +423,13 @@
   }
 
   function injectMenubarButtons() {
-    const rightCluster = document.querySelector(".topbar .top-cluster:last-child, .tahoe-top-right, .topbar");
+    const rightCluster = document.querySelector(".tahoe-top-right") || document.querySelector(".top-right-cluster");
     if (!rightCluster || document.getElementById("wippixMenubarConnectBtn")) return;
-    const wrap = document.createElement("div");
-    wrap.style.cssText = "display:inline-flex;align-items:center;gap:6px;margin-right:6px;";
+
     const snowBtn = document.createElement("button");
     snowBtn.id = "wippixMenubarSnowBtn";
     snowBtn.type = "button";
-    snowBtn.className = "wippix-menubar-pill-btn";
+    snowBtn.className = "tahoe-menubar-btn wippix-menubar-pill-btn";
     snowBtn.title = "Christmas Edition";
     snowBtn.textContent = "❄️";
     snowBtn.addEventListener("click", () => window.openWippixConnectDrawer?.("christmas"));
@@ -438,21 +437,53 @@
     const connectBtn = document.createElement("button");
     connectBtn.id = "wippixMenubarConnectBtn";
     connectBtn.type = "button";
-    connectBtn.className = "wippix-menubar-pill-btn";
+    connectBtn.className = "tahoe-menubar-btn wippix-menubar-pill-btn";
     connectBtn.title = "Wippix Connect (Phone ↔ Desktop)";
     connectBtn.textContent = "📱 Connect";
     connectBtn.addEventListener("click", () => window.openWippixConnectDrawer?.("connect"));
 
-    wrap.appendChild(snowBtn);
-    wrap.appendChild(connectBtn);
-    rightCluster.prepend(wrap);
+    const anchor = rightCluster.firstElementChild;
+    rightCluster.insertBefore(connectBtn, anchor);
+    rightCluster.insertBefore(snowBtn, connectBtn);
   }
+
+  function attachSantaHatToSettingsLogo() {
+    const targets = document.querySelectorAll(
+      ".experience-settings-brand, .settings-brand-mark, .settings-header-logo, .experience-sidebar-brand, .settings-panel .comet-mark"
+    );
+    const hatSvg = `<svg class="wippix-santa-hat-badge" viewBox="0 0 64 56" aria-hidden="true">
+      <path d="M12 42 C16 18, 36 8, 54 14 C46 22, 42 30, 44 42 Z" fill="#e11d48" stroke="#9f1239" stroke-width="2"/>
+      <rect x="7" y="38" width="42" height="11" rx="5.5" fill="#ffffff"/>
+      <circle cx="55" cy="14" r="6.5" fill="#ffffff"/>
+    </svg>`;
+    targets.forEach((el) => {
+      if (el.querySelector(".wippix-santa-hat-badge")) return;
+      if (getComputedStyle(el).position === "static") el.style.position = "relative";
+      el.insertAdjacentHTML("beforeend", hatSvg);
+    });
+  }
+
+  window.applyWippixChristmasSettings = (snow, lights, applyWallpaper = false) => {
+    snowEnabled = Boolean(snow);
+    lightsEnabled = Boolean(lights);
+    localStorage.setItem(LS_SNOW, snowEnabled ? "1" : "0");
+    localStorage.setItem(LS_LIGHTS, lightsEnabled ? "1" : "0");
+    const snowToggle = document.getElementById("wippixSnowToggle");
+    const lightsToggle = document.getElementById("wippixLightsToggle");
+    if (snowToggle) snowToggle.checked = snowEnabled;
+    if (lightsToggle) lightsToggle.checked = lightsEnabled;
+    applyChristmasClasses();
+    if (applyWallpaper) applyChristmasAuroraWallpaper();
+  };
 
   function boot() {
     initSnowCanvas();
     initHolidayLights();
     buildDrawer();
     injectMenubarButtons();
+    attachSantaHatToSettingsLogo();
+    setTimeout(attachSantaHatToSettingsLogo, 1200);
+    setTimeout(attachSantaHatToSettingsLogo, 3000);
     applyChristmasClasses();
     pollConnectMessages();
     setInterval(pollConnectMessages, 4000);

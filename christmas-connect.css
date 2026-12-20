@@ -49,33 +49,79 @@ html.wippix-christmas-lights #wippixChristmasLights {
   100% { opacity: 0.96; transform: scale(1.12); }
 }
 
-/* Menu bar quick pills for Christmas & Wippix Connect */
-.wippix-menubar-pill-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 22px;
-  padding: 0 9px;
-  border-radius: 999px;
-  border: 0.5px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.10);
-  color: rgba(255, 255, 255, 0.95);
-  font-size: 11.5px;
-  font-weight: 600;
-  cursor: pointer;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: transform 0.18s ease, background 0.18s ease;
+/* Menu bar quick buttons — sit cleanly inside .tahoe-top-right on the right side */
+html body .tahoe-topbar .tahoe-top-right .wippix-menubar-pill-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  padding: 0 8px !important;
+  border-radius: 6px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: background 0.16s ease, transform 0.16s ease !important;
 }
 
-.wippix-menubar-pill-btn:hover {
-  background: rgba(255, 255, 255, 0.20);
-  transform: translateY(-0.5px);
+html body .tahoe-topbar .tahoe-top-right .wippix-menubar-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
 }
 
-.wippix-menubar-pill-btn.active {
-  background: rgba(56, 189, 248, 0.28);
-  border-color: rgba(125, 211, 252, 0.55);
+html body .tahoe-topbar .tahoe-top-right .wippix-menubar-pill-btn.active {
+  background: rgba(56, 189, 248, 0.24) !important;
+}
+
+html body.theme-light .tahoe-topbar .tahoe-top-right .wippix-menubar-pill-btn {
+  color: rgba(15, 23, 42, 0.92) !important;
+}
+
+/* Liquid Glass upgrade for the Setup Finale "hello" screen */
+.comet-hello-screen .hello-stage {
+  padding: 36px 56px !important;
+  border-radius: 36px !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.34) !important;
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.42),
+    inset 0 2px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 6px rgba(125, 211, 252, 0.25) !important;
+  backdrop-filter: blur(28px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(185%) !important;
+}
+
+.comet-hello-screen .hello-script-glow {
+  stroke: rgba(125, 211, 252, 0.65) !important;
+  filter: drop-shadow(0 0 18px rgba(125, 211, 252, 0.72)) !important;
+}
+
+.comet-hello-screen .hello-script-stroke {
+  stroke: rgba(255, 255, 255, 0.96) !important;
+  filter: drop-shadow(0 4px 14px rgba(255, 255, 255, 0.42)) !important;
+}
+
+/* Christmas Santa Hat on the Wippix logo at top of Settings */
+.wippix-santa-hat-badge {
+  position: absolute;
+  top: -12px;
+  left: -8px;
+  width: 30px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 6;
+  transform: rotate(-16deg);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.38));
+  display: none;
+}
+
+html.wippix-christmas-snow .wippix-santa-hat-badge,
+html.wippix-christmas-lights .wippix-santa-hat-badge {
+  display: block;
 }
 
 /* Floating Liquid Glass Wippix Connect + Christmas Panel */
