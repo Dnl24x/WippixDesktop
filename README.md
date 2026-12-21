@@ -37,7 +37,7 @@ A macOS-inspired desktop shell and customization layer for Windows built around 
 ![Lock Screen](screenshots/lock-screen.jpg)
 
 ### Wippix Intelligence
-![Wippix Intelligence](screenshots/wippix-intelligence.webp)
+![Wippix Intelligence](screenshots/wippix-intelligence.jpg)
 
 *(Tip: Drop all 7 images into a `screenshots/` folder in your repo with those exact filenames so they render automatically.)*
 
