@@ -39,8 +39,6 @@ A macOS-inspired desktop shell and customization layer for Windows built around 
 ### Wippix Intelligence
 ![Wippix Intelligence](screenshots/wippix-intelligence.jpg)
 
-*(Tip: Drop all 7 images into a `screenshots/` folder in your repo with those exact filenames so they render automatically.)*
-
 ---
 
 ## 🔗 Links & Community
