@@ -583,6 +583,24 @@ body.reduce-motion .desktop-shell .dock .dock-app {
   pointer-events: none !important;
   animation: dock-dot-pop .26s cubic-bezier(.22, 1.3, .36, 1) both;
 }
+.desktop-shell .dock .dock-app[data-window-count]::before {
+  content: attr(data-window-count) !important;
+  position: absolute !important;
+  top: -3px !important;
+  right: -3px !important;
+  min-width: 17px !important;
+  height: 17px !important;
+  padding: 0 4px !important;
+  border-radius: 999px !important;
+  background: rgba(15, 23, 42, .86) !important;
+  border: 1px solid rgba(255, 255, 255, .42) !important;
+  color: #fff !important;
+  font: 700 10px/15px Manrope, system-ui, sans-serif !important;
+  text-align: center !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .35) !important;
+  pointer-events: none !important;
+  z-index: 4 !important;
+}
 .desktop-shell .dock .dock-app.is-entering {
   animation: dock-app-enter .3s cubic-bezier(.16, 1, .3, 1) both;
 }

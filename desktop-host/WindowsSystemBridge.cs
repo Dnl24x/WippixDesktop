@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 using System.Diagnostics;
 using System.Text;
 using System.Text.Json;
@@ -37,6 +37,8 @@ public sealed class WindowsSystemBridge
     private bool _installedAppsRefreshInProgress;
     private readonly object _runningAppsCacheLock = new();
     private string _runningAppsJsonCache = "[]";
+    private string _windowCountsJsonCache = "{}";
+    private int _explorerWindowCount;
     private DateTime _runningAppsCacheUpdatedUtc = DateTime.MinValue;
     private bool _runningAppsRefreshInProgress;
     private readonly object _systemStatusCacheLock = new();
@@ -779,6 +781,7 @@ public sealed class WindowsSystemBridge
     private const uint GwOwner = 4;
     private const int GwlExStyle = -20;
     private const long WsExToolWindow = 0x00000080L;
+    private const long WsExAppWindow = 0x00040000L;
     private const int DwmwaCloaked = 14;
     private const int SwMinimize = 6;
     private const int SwRestore = 9;
@@ -988,10 +991,16 @@ public sealed class WindowsSystemBridge
         }
 
         string runningJson;
+        string windowCountsJson;
+        int explorerCount;
         lock (_runningAppsCacheLock)
+        {
             runningJson = _runningAppsJsonCache;
+            windowCountsJson = _windowCountsJsonCache;
+            explorerCount = _explorerWindowCount;
+        }
 
-        return $"{{\"ready\":{(ready ? "true" : "false")},\"apps\":{appsJson},\"dynamicApps\":{dynamicJson},\"runningIds\":{runningJson}}}";
+        return $"{{\"ready\":{(ready ? "true" : "false")},\"apps\":{appsJson},\"dynamicApps\":{dynamicJson},\"runningIds\":{runningJson},\"windowCounts\":{windowCountsJson},\"explorerOpen\":{(explorerCount > 0 ? "true" : "false")},\"explorerCount\":{explorerCount}}}";
     }
 
     private static string? TryGetProcessExecutablePath(uint processId)
@@ -1013,13 +1022,20 @@ public sealed class WindowsSystemBridge
 
     private static bool IsRealUserAppWindow(IntPtr window, bool includeMinimized)
     {
-        if (!IsWindowVisible(window) || GetWindow(window, GwOwner) != IntPtr.Zero)
+        if (!IsWindowVisible(window))
             return false;
         if (!includeMinimized && IsIconic(window))
             return false;
 
-        // Exclude floating toolbars / overlays and DWM-cloaked suspended UWP windows.
-        if ((GetWindowLongPtr64(window, GwlExStyle).ToInt64() & WsExToolWindow) != 0)
+        // Match real Windows 11 taskbar rules:
+        // - Exclude floating tool windows (WS_EX_TOOLWINDOW)
+        // - Exclude DWM-cloaked suspended UWP windows
+        // - Allow owned windows ONLY when they explicitly request taskbar presence (WS_EX_APPWINDOW)
+        var exStyle = GetWindowLongPtr64(window, GwlExStyle).ToInt64();
+        if ((exStyle & WsExToolWindow) != 0)
+            return false;
+        var hasOwner = GetWindow(window, GwOwner) != IntPtr.Zero;
+        if (hasOwner && (exStyle & WsExAppWindow) == 0)
             return false;
         if (DwmGetWindowAttribute(window, DwmwaCloaked, out var cloaked, sizeof(int)) == 0 && cloaked != 0)
             return false;
@@ -1039,7 +1055,9 @@ public sealed class WindowsSystemBridge
 
     public string GetRunningAppsDeltaJson()
     {
-        QueueRunningAppsRefresh();
+        // Refresh synchronously when older than 300ms (~1-2ms Win32 EnumWindows) so opening/closing
+        // any app or File Explorer window reflects on the Dock immediately without 5-second stale lag!
+        RefreshRunningAppsIfStale(TimeSpan.FromMilliseconds(300));
 
         string dynamicJson;
         lock (_appCatalogLock)
@@ -1055,10 +1073,16 @@ public sealed class WindowsSystemBridge
         }
 
         string runningJson;
+        string windowCountsJson;
+        int explorerCount;
         lock (_runningAppsCacheLock)
+        {
             runningJson = _runningAppsJsonCache;
+            windowCountsJson = _windowCountsJsonCache;
+            explorerCount = _explorerWindowCount;
+        }
 
-        return $"{{\"dynamicApps\":{dynamicJson},\"runningIds\":{runningJson}}}";
+        return $"{{\"dynamicApps\":{dynamicJson},\"runningIds\":{runningJson},\"windowCounts\":{windowCountsJson},\"explorerOpen\":{(explorerCount > 0 ? "true" : "false")},\"explorerCount\":{explorerCount}}}";
     }
 
     public string GetLiveAudioBrightnessJson()
@@ -1210,10 +1234,16 @@ public sealed class WindowsSystemBridge
         return topPid;
     }
 
+    private static readonly HashSet<string> BrowserProcessNames = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "chrome", "msedge", "firefox", "brave", "opera", "vivaldi", "arc", "waterfox", "floorp", "zen"
+    };
+
     private List<(IntPtr Handle, uint ProcessId, string ProcessName, string Title)> EnumerateUserOpenWindows(bool includeMinimized)
     {
         var currentPid = (uint)Environment.ProcessId;
         var results = new List<(IntPtr Handle, uint ProcessId, string ProcessName, string Title)>();
+        var clsBuilder = new StringBuilder(128);
 
         EnumWindows((window, _) =>
         {
@@ -1232,10 +1262,25 @@ public sealed class WindowsSystemBridge
             if (processId == 0 || processId == currentPid)
                 return true;
 
+            clsBuilder.Clear();
+            var cls = GetClassName(window, clsBuilder, clsBuilder.Capacity) > 0 ? clsBuilder.ToString() : string.Empty;
+
             try
             {
                 using var process = Process.GetProcessById((int)processId);
                 var procName = process.ProcessName;
+
+                // Explicitly allow real File Explorer folder windows (CabinetWClass) while ignoring
+                // desktop/taskbar shell windows hosted by explorer.exe!
+                if (procName.Equals("explorer", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (cls.Equals("CabinetWClass", StringComparison.Ordinal))
+                    {
+                        results.Add((window, processId, procName, title));
+                    }
+                    return true;
+                }
+
                 if (IsHiddenLauncher(procName) ||
                     procName.Equals("WippixDesktopHost", StringComparison.OrdinalIgnoreCase) ||
                     procName.Equals("TextInputHost", StringComparison.OrdinalIgnoreCase) ||
@@ -1257,9 +1302,38 @@ public sealed class WindowsSystemBridge
 
     public string GetRunningAppsJson()
     {
-        QueueRunningAppsRefresh();
+        RefreshRunningAppsIfStale(TimeSpan.FromMilliseconds(300));
         lock (_runningAppsCacheLock)
             return _runningAppsJsonCache;
+    }
+
+    private void RefreshRunningAppsIfStale(TimeSpan maxAge)
+    {
+        lock (_runningAppsCacheLock)
+        {
+            if (_runningAppsRefreshInProgress)
+                return;
+            if (DateTime.UtcNow - _runningAppsCacheUpdatedUtc < maxAge)
+                return;
+            _runningAppsRefreshInProgress = true;
+        }
+        try
+        {
+            var (runningJson, countsJson, explorerCount) = BuildRunningAppsSnapshot();
+            lock (_runningAppsCacheLock)
+            {
+                _runningAppsJsonCache = runningJson;
+                _windowCountsJsonCache = countsJson;
+                _explorerWindowCount = explorerCount;
+                _runningAppsCacheUpdatedUtc = DateTime.UtcNow;
+            }
+        }
+        catch { }
+        finally
+        {
+            lock (_runningAppsCacheLock)
+                _runningAppsRefreshInProgress = false;
+        }
     }
 
     private void QueueRunningAppsRefresh(bool force = false)
@@ -1268,7 +1342,7 @@ public sealed class WindowsSystemBridge
         {
             if (_runningAppsRefreshInProgress)
                 return;
-            if (!force && DateTime.UtcNow - _runningAppsCacheUpdatedUtc < TimeSpan.FromSeconds(2))
+            if (!force && DateTime.UtcNow - _runningAppsCacheUpdatedUtc < TimeSpan.FromMilliseconds(350))
                 return;
             _runningAppsRefreshInProgress = true;
         }
@@ -1277,10 +1351,12 @@ public sealed class WindowsSystemBridge
         {
             try
             {
-                var snapshot = BuildRunningAppsJson();
+                var (runningJson, countsJson, explorerCount) = BuildRunningAppsSnapshot();
                 lock (_runningAppsCacheLock)
                 {
-                    _runningAppsJsonCache = snapshot;
+                    _runningAppsJsonCache = runningJson;
+                    _windowCountsJsonCache = countsJson;
+                    _explorerWindowCount = explorerCount;
                     _runningAppsCacheUpdatedUtc = DateTime.UtcNow;
                 }
             }
@@ -1296,33 +1372,55 @@ public sealed class WindowsSystemBridge
         });
     }
 
-    private string BuildRunningAppsJson()
+    private (string RunningJson, string WindowCountsJson, int ExplorerCount) BuildRunningAppsSnapshot()
     {
         var visibleWindows = EnumerateUserOpenWindows(includeMinimized: true);
         var runningIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var windowCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         var unmatched = new List<(uint ProcessId, string ProcessName, string Title)>();
+        int explorerCount = 0;
+
+        void CountWindow(string id)
+        {
+            runningIds.Add(id);
+            windowCounts[id] = windowCounts.TryGetValue(id, out var c) ? c + 1 : 1;
+        }
 
         lock (_appCatalogLock)
         {
             foreach (var win in visibleWindows)
             {
+                if (win.ProcessName.Equals("explorer", StringComparison.OrdinalIgnoreCase))
+                {
+                    explorerCount++;
+                    // Also light up any pinned File Explorer entry in the catalog
+                    foreach (var pair in _installedAppProcessNames)
+                    {
+                        if (pair.Value.Equals("explorer", StringComparison.OrdinalIgnoreCase))
+                            CountWindow(pair.Key);
+                    }
+                    continue;
+                }
+
                 var matched = false;
                 foreach (var pair in _installedAppProcessNames)
                 {
                     if (win.ProcessName.Equals(pair.Value, StringComparison.OrdinalIgnoreCase))
                     {
-                        runningIds.Add(pair.Key);
+                        CountWindow(pair.Key);
                         matched = true;
                     }
                 }
-                if (!matched)
+                // Never match browser tab titles (e.g. "Spotify - Chrome") against unrelated desktop apps!
+                if (!matched && !BrowserProcessNames.Contains(win.ProcessName))
                 {
                     foreach (var pair in _installedAppNames)
                     {
                         if (WindowTitleMatchesApp(win.Title, pair.Value))
                         {
-                            runningIds.Add(pair.Key);
+                            CountWindow(pair.Key);
                             matched = true;
+                            break;
                         }
                     }
                 }
@@ -1334,12 +1432,12 @@ public sealed class WindowsSystemBridge
         foreach (var item in unmatched)
         {
             var exePath = TryGetProcessExecutablePath(item.ProcessId);
-            if (string.IsNullOrWhiteSpace(exePath) || !File.Exists(exePath) || IsWindowsSystemExecutable(exePath))
+            if (string.IsNullOrWhiteSpace(exePath) || !File.Exists(exePath))
                 continue;
 
             var identity = exePath.ToLowerInvariant();
             var id = "run-" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(identity)))[..20].ToLowerInvariant();
-            runningIds.Add(id);
+            CountWindow(id);
 
             bool alreadyTracked;
             lock (_appCatalogLock)
@@ -1367,7 +1465,26 @@ public sealed class WindowsSystemBridge
             }
         }
 
-        return JsonSerializer.Serialize(runningIds);
+        return (
+            JsonSerializer.Serialize(runningIds),
+            JsonSerializer.Serialize(windowCounts),
+            explorerCount
+        );
+    }
+
+    public bool ActivateFileExplorer()
+    {
+        var explorerWindows = EnumerateUserOpenWindows(includeMinimized: true)
+            .Where(w => w.ProcessName.Equals("explorer", StringComparison.OrdinalIgnoreCase))
+            .ToList();
+        var target = explorerWindows.FirstOrDefault();
+        if (target.Handle != IntPtr.Zero)
+        {
+            if (IsIconic(target.Handle))
+                ShowWindowAsync(target.Handle, SwRestore);
+            return SetForegroundWindow(target.Handle);
+        }
+        return false;
     }
 
     public bool ActivateInstalledApp(string appId)

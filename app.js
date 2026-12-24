@@ -2576,8 +2576,18 @@ function openStartMenu() {
 
 window.addEventListener("wippix:apps-ready", () => window.WippixRefreshAppLibrary?.());
 
-startMenuButton.addEventListener("click", event => {
+startMenuButton.addEventListener("click", async event => {
   event.stopPropagation();
+  const host = window.chrome?.webview?.hostObjects?.wippixSystem;
+  if (window.WippixWindowsApps?.explorerOpen?.() && host && typeof host.ActivateFileExplorer === "function") {
+    try {
+      if (await host.ActivateFileExplorer()) {
+        window.playWippixSound?.("pop");
+        window.WippixWindowsApps?.refreshRunning?.();
+        return;
+      }
+    } catch {}
+  }
   openApp("Files", startMenuButton);
 });
 
