@@ -60,68 +60,7 @@
   setPerformanceBoost(isPerformanceBoostOn(), false);
 
   // ---------------------------------------------------------------------------
-  // 3. Top-Center Desktop Dynamic Pill (Now Playing + HUD + Mission Control)
-  // ---------------------------------------------------------------------------
-  let pillHudTimer = null;
-  function initDynamicPill() {
-    if (document.getElementById("wippixDynamicPill")) return;
-    const pill = document.createElement("div");
-    pill.id = "wippixDynamicPill";
-    pill.innerHTML =
-      '<span class="wippix-pill-dot" aria-hidden="true"></span>' +
-      '<span class="wippix-pill-text" id="wippixPillText">Wippix Ready</span>' +
-      '<button type="button" class="wippix-pill-btn" id="wippixPillPrev" title="Previous">‹</button>' +
-      '<button type="button" class="wippix-pill-btn" id="wippixPillPlay" title="Play / Pause">⏯</button>' +
-      '<button type="button" class="wippix-pill-btn" id="wippixPillNext" title="Next">›</button>' +
-      '<button type="button" class="wippix-pill-btn" id="wippixPillMC" title="Mission Control (Alt+Up)">⊞</button>';
-    document.body.appendChild(pill);
-
-    const sendMedia = async (action) => {
-      window.playWippixSound?.("click");
-      const host = bridge();
-      if (host && typeof host.SendMediaKey === "function") {
-        try { await host.SendMediaKey(action); } catch {}
-      }
-    };
-    document.getElementById("wippixPillPrev")?.addEventListener("click", () => sendMedia("prev"));
-    document.getElementById("wippixPillPlay")?.addEventListener("click", () => sendMedia("playpause"));
-    document.getElementById("wippixPillNext")?.addEventListener("click", () => sendMedia("next"));
-    document.getElementById("wippixPillMC")?.addEventListener("click", () => {
-      window.playWippixSound?.("open");
-      toggleMissionControl();
-    });
-
-    const refreshNowPlaying = async () => {
-      if (pill.classList.contains("is-hud")) return;
-      const host = bridge();
-      if (!host || typeof host.GetNowPlayingHintJson !== "function") return;
-      try {
-        const info = JSON.parse(await host.GetNowPlayingHintJson() || "{}");
-        const label = info?.title || info?.app || "";
-        const textEl = document.getElementById("wippixPillText");
-        if (textEl) {
-          textEl.textContent = label ? `♪ ${label}` : "Wippix Desktop";
-        }
-        pill.classList.toggle("is-expanded", Boolean(label));
-      } catch {}
-    };
-    window.showWippixDynamicHud = (msg) => {
-      const textEl = document.getElementById("wippixPillText");
-      if (!textEl) return;
-      textEl.textContent = String(msg || "");
-      pill.classList.add("is-hud", "is-expanded");
-      clearTimeout(pillHudTimer);
-      pillHudTimer = setTimeout(() => {
-        pill.classList.remove("is-hud");
-        refreshNowPlaying();
-      }, 2200);
-    };
-    refreshNowPlaying();
-    setInterval(refreshNowPlaying, 3500);
-  }
-
-  // ---------------------------------------------------------------------------
-  // 4. Multi-Window Dock Context / Window Switcher Popover
+  // 3. Multi-Window Dock Context / Window Switcher Popover
   // ---------------------------------------------------------------------------
   function closeDockWindowMenu() {
     document.getElementById("wippixDockWindowMenu")?.remove();
@@ -339,98 +278,11 @@
     try { localStorage.setItem(LOCK_PRO_KEY, JSON.stringify(p)); } catch {}
   }
 
-  function renderDesktopDepthCutout(lockScreen) {
-    let canvas = document.getElementById("wippixLockDepthCanvas");
-    if (!canvas) {
-      canvas = document.createElement("canvas");
-      canvas.id = "wippixLockDepthCanvas";
-      lockScreen.appendChild(canvas);
-    }
-    const wpEl = lockScreen.querySelector(".lock-screen-wallpaper");
-    const bg = wpEl?.style?.backgroundImage || "";
-    const match = bg.match(/url\(['"]?([^'")]+)['"]?\)/i);
-    if (!match?.[1]) {
-      canvas.style.opacity = "0";
-      return;
-    }
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => {
-      const maxDim = 420;
-      const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
-      const w = Math.max(48, Math.round((img.naturalWidth || 420) * scale));
-      const h = Math.max(48, Math.round((img.naturalHeight || 240) * scale));
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext("2d", { willReadFrequently: true });
-      if (!ctx) return;
-      ctx.drawImage(img, 0, 0, w, h);
-      const imgData = ctx.getImageData(0, 0, w, h);
-      const d = imgData.data;
-
-      // Fast top-border sky reference + edge-aware flood-fill
-      let sr = 0, sg = 0, sb = 0, sn = 0;
-      const topH = Math.max(6, Math.round(h * 0.12));
-      for (let y = 0; y < topH; y++) {
-        for (let x = 0; x < w; x++) {
-          const i = (y * w + x) * 4;
-          sr += d[i]; sg += d[i + 1]; sb += d[i + 2]; sn++;
-        }
-      }
-      sr /= Math.max(1, sn); sg /= Math.max(1, sn); sb /= Math.max(1, sn);
-
-      const isBg = new Uint8Array(w * h);
-      const queue = new Int32Array(w * h);
-      let head = 0, tail = 0;
-      for (let x = 0; x < w; x++) { isBg[x] = 1; queue[tail++] = x; }
-      const maxBgY = Math.round(h * 0.72);
-      const dx = [1, -1, 0, 0], dy = [0, 0, 1, -1];
-      while (head < tail) {
-        const cur = queue[head++];
-        const cx = cur % w, cy = (cur / w) | 0;
-        const ci = cur * 4;
-        for (let k = 0; k < 4; k++) {
-          const nx = cx + dx[k], ny = cy + dy[k];
-          if (nx < 0 || nx >= w || ny < 0 || ny >= maxBgY) continue;
-          const nIdx = ny * w + nx;
-          if (isBg[nIdx]) continue;
-          const ni = nIdx * 4;
-          const step = Math.hypot(d[ci] - d[ni], d[ci + 1] - d[ni + 1], d[ci + 2] - d[ni + 2]);
-          if (step > 26) continue;
-          const sky = Math.hypot(d[ni] - sr, d[ni + 1] - sg, d[ni + 2] - sb);
-          if (sky < 68) {
-            isBg[nIdx] = 1;
-            queue[tail++] = nIdx;
-          }
-        }
-      }
-
-      // Apply cutout alpha + occlusion safety check over clock region
-      let covered = 0, total = 0;
-      const safeTop = Math.round(h * 0.14);
-      const cTop = Math.round(h * 0.16), cBot = Math.round(h * 0.48);
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          const idx = y * w + x;
-          const fg = y >= safeTop && !isBg[idx];
-          if (y >= cTop && y < cBot && x >= w * 0.2 && x <= w * 0.8) {
-            total++;
-            if (fg) covered++;
-          }
-          d[idx * 4 + 3] = fg ? 255 : 0;
-        }
-      }
-      ctx.putImageData(imgData, 0, 0);
-      const occ = total > 0 ? covered / total : 0;
-      canvas.style.opacity = occ > 0.58 ? "0.32" : "1";
-    };
-    img.src = match[1];
-  }
-
   function initLockScreenV0816() {
     const lockScreen = document.getElementById("lockScreen");
     const lockTime = document.getElementById("lockTime");
     if (!lockScreen || !lockTime) return;
+    document.getElementById("wippixLockDepthCanvas")?.remove();
     let state = loadLockPro();
 
     const applyState = () => {
@@ -440,7 +292,6 @@
       lockScreen.style.setProperty("--wippix-lock-offset-y", `${Math.round(state.offsetY)}px`);
       lockScreen.classList.toggle("wippix-lock-glass", state.glass);
       lockScreen.classList.toggle("wippix-lock-solid", !state.glass);
-      if (state.depth) renderDesktopDepthCutout(lockScreen);
     };
 
     // Minimal fading bottom stretch pill under #lockTime (height-first vertical stretch!)
@@ -562,7 +413,7 @@
   }
 
   function boot() {
-    initDynamicPill();
+    document.getElementById("wippixDynamicPill")?.remove();
     initDockWindowMenus();
     initLockScreenV0816();
     setTimeout(injectSettingsControls, 800);

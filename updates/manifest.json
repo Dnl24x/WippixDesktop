@@ -1,9 +1,9 @@
 {
   "product": "Wippix Desktop",
   "channel": "beta",
-  "latestVersion": "0.8.16",
+  "latestVersion": "0.8.17",
   "minimumSupportedVersion": "0.1.0",
   "publishedAt": "2026-12-28",
-  "notes": "Wippix Desktop 0.8.16: exact macOS 27 cursor theme across Wippix & Windows (toggleable in Setup & Settings); redesigned harmonic sound effects & startup chime; Windows & shell performance boost mode; 1:1 iOS 27 vertical stretched Lock Screen clock with 3-layer Depth Effect & monochrome Glass/Solid toggle; Multi-Window Dock picker & Mission Control Exposé; Top-Center Dynamic Pill; Universal Clipboard sync in Wippix Connect; fixed Lock Screen widget toggles, Bluetooth status, idle snow CPU drain & 5-point median titlebar sampling.",
+  "notes": "Wippix Desktop 0.8.17: hotfix removing duplicate top pill behind Dynamic Island and fixing Lock Screen wallpaper overlay artifacts.",
   "releaseUrl": "https://github.com/Dnl24x/Desktop/releases"
 }
