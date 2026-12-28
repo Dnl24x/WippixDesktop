@@ -261,10 +261,17 @@
             '<label class="bg-choice bg-choice-upload"><strong>Custom photo</strong><small>Pick image</small><input id="setupCustomBg" type="file" accept="image/*" hidden></label>' +
           '</div>' +
           '<div class="setup-v2-toggles">' +
+            '<label class="onboarding-lock-choice"><input id="setupMacCursor" type="checkbox" checked><span><strong>🖱️ macOS 27 Mouse Cursor</strong><small>Switch your pointer across Wippix &amp; Windows to the exact macOS 27 cursor (reversible in Settings).</small></span></label>' +
+            '<label class="onboarding-lock-choice"><input id="setupPerfBoost" type="checkbox" checked><span><strong>⚡ Windows &amp; Desktop Performance Boost</strong><small>Zero-delay Windows menus, trimmed RAM usage, and smoother 120Hz animations.</small></span></label>' +
+            '<label class="onboarding-lock-choice"><input id="setupProSounds" type="checkbox" checked><span><strong>🔊 Refined Sound Effects &amp; Startup Chime</strong><small>Crisp glass UI sounds and harmonic startup chime — <button type="button" id="setupPreviewChime" style="border:0;background:rgba(255,255,255,0.16);color:#fff;border-radius:999px;padding:2px 8px;font-size:11px;margin-left:4px;">Preview</button></small></span></label>' +
             '<label class="onboarding-lock-choice"><input id="setupChristmasMode" type="checkbox" checked><span><strong>❄️ Christmas Edition (Snowfall &amp; Holiday Lights)</strong><small>Turn festive snowfall and holiday glow on or off anytime.</small></span></label>' +
             '<label class="onboarding-lock-choice"><input id="setupTodTint" type="checkbox" checked><span><strong>Dynamic Time-of-Day tinting</strong><small>Subtly adapts wallpaper lighting from dawn to night.</small></span></label>' +
             '<label class="onboarding-lock-choice"><input id="setupLockScreen" type="checkbox" checked><span><strong>Wippix Liquid Glass Lock Screen</strong><small>Show the Wippix lock screen on startup and after Windows unlock.</small></span></label>' +
             '<label class="onboarding-lock-choice"><input id="setupMinimizeOpen" type="checkbox" checked><span><strong>Minimize open windows on start</strong><small>Reveals your clean desktop while keeping open apps in the dock.</small></span></label>' +
+          '</div>' +
+          '<div id="setupOptimizeBarWrap" hidden style="margin:8px 0 4px;display:flex;flex-direction:column;gap:6px;">' +
+            '<div style="display:flex;justify-content:space-between;font-size:12px;opacity:.85;"><span id="setupOptimizeLabel">Optimizing Wippix &amp; Windows…</span><span id="setupOptimizePct">0%</span></div>' +
+            '<div style="height:6px;border-radius:999px;background:rgba(255,255,255,0.14);overflow:hidden;"><div id="setupOptimizeFill" style="height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#64d2ff,#0a84ff);transition:width 220ms ease;"></div></div>' +
           '</div>' +
           '<p class="onboarding-error" id="setupError" role="alert"></p>' +
           '<div class="onboarding-actions"><button class="onboarding-secondary" data-step-back type="button">Back</button><button class="onboarding-primary setup-v2-primary" id="finishSetup" type="button">Start Using Wippix <span>→</span></button></div>' +
@@ -327,6 +334,11 @@
     };
 
     $("#step0Next", wizard).addEventListener("click", () => { window.playWippixSound?.("pop"); goToStep(1); });
+    $("#setupPreviewChime", wizard)?.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      window.WippixProAudio?.playStartup(true);
+    });
     $$("[data-step-next]", wizard).forEach(btn => btn.addEventListener("click", () => { window.playWippixSound?.("pop"); goToStep(stepIndex + 1); }));
     $$("[data-step-back]", wizard).forEach(btn => btn.addEventListener("click", () => { window.playWippixSound?.("click"); goToStep(stepIndex - 1); }));
 
@@ -455,6 +467,39 @@
       }
 
       applyPreferences({ ...setup, customWallpaperDataUri: activeBgUri });
+      $("#setupPreviewChime", wizard)?.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        window.WippixProAudio?.playStartup(true);
+      });
+
+      const useMacCursor = $("#setupMacCursor", wizard)?.checked !== false;
+      const usePerfBoost = $("#setupPerfBoost", wizard)?.checked !== false;
+      const useProSounds = $("#setupProSounds", wizard)?.checked !== false;
+
+      const optWrap = $("#setupOptimizeBarWrap", wizard);
+      const optLabel = $("#setupOptimizeLabel", wizard);
+      const optPct = $("#setupOptimizePct", wizard);
+      const optFill = $("#setupOptimizeFill", wizard);
+      const finishBtn = $("#finishSetup", wizard);
+      if (finishBtn) finishBtn.disabled = true;
+      if (optWrap) optWrap.hidden = false;
+
+      const setOpt = async (pct, label) => {
+        if (optLabel) optLabel.textContent = label;
+        if (optPct) optPct.textContent = `${pct}%`;
+        if (optFill) optFill.style.width = `${pct}%`;
+        await wait(240);
+      };
+
+      await setOpt(24, "Applying macOS 27 cursor & appearance…");
+      await window.WippixV0816?.setMacOS27Cursor?.(useMacCursor, true);
+      window.WippixProAudio?.setPrefs?.({ enabled: useProSounds, startupEnabled: useProSounds });
+
+      await setOpt(56, "Optimizing Windows menus & desktop memory…");
+      await window.WippixV0816?.setPerformanceBoost?.(usePerfBoost, true);
+
+      await setOpt(84, "Syncing Windows taskbar, dock & lock screen…");
       const xmasEnabled = $("#setupChristmasMode", wizard)?.checked !== false;
       window.applyWippixChristmasSettings?.(xmasEnabled, xmasEnabled, wallpaperChoice === "christmas");
       const todEnabled = $("#setupTodTint", wizard)?.checked !== false;
@@ -468,6 +513,9 @@
       }
       window.WippixWindowsSync?.syncWindowsPreferences?.({ force: true });
       window.WippixWindowsSync?.refreshDesktopItems?.(true);
+
+      await setOpt(100, "Wippix Desktop is ready.");
+      window.WippixProAudio?.playStartup?.(false);
 
       wizard.classList.add("is-leaving");
       await wait(360);

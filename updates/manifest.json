@@ -1,9 +1,9 @@
 {
   "product": "Wippix Desktop",
   "channel": "beta",
-  "latestVersion": "0.6.0",
+  "latestVersion": "0.8.16",
   "minimumSupportedVersion": "0.1.0",
-  "publishedAt": "2026-12-11",
-  "notes": "Wippix Beta 0.6.0: moved native and in-app 3-circle window controls to top-right replacing square Windows buttons; fixed dock running indicators and DWM-cloaked app detection; unified Wippix and Windows Settings; enhanced Liquid Glass lock-screen clock and added Always-On 2nd-layer Windows lock; added animated Beta 0.6.0 setup wizard with Windows wallpaper keep/switch, macOS-style Hello writing animation, and front-to-back desktop entrance with smooth audio.",
+  "publishedAt": "2026-12-28",
+  "notes": "Wippix Desktop 0.8.16: exact macOS 27 cursor theme across Wippix & Windows (toggleable in Setup & Settings); redesigned harmonic sound effects & startup chime; Windows & shell performance boost mode; 1:1 iOS 27 vertical stretched Lock Screen clock with 3-layer Depth Effect & monochrome Glass/Solid toggle; Multi-Window Dock picker & Mission Control Exposé; Top-Center Dynamic Pill; Universal Clipboard sync in Wippix Connect; fixed Lock Screen widget toggles, Bluetooth status, idle snow CPU drain & 5-point median titlebar sampling.",
   "releaseUrl": "https://github.com/Dnl24x/Desktop/releases"
 }

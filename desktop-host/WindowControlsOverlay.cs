@@ -102,26 +102,39 @@ internal sealed class WindowControlsOverlayManager : IDisposable
         _pillForm.ShowAt(x, y, width, height, zoomed, scale, _cachedBackground);
     }
 
-    /// <summary>Samples a pixel just left of the native buttons so the cover matches the title bar.</summary>
+    /// <summary>Samples a 5-point horizontal strip along the upper titlebar and takes the median RGB so tabs/icons never corrupt the blend.</summary>
     private Color SampleTitleBarColor(int x, int y, int width, int height, double scale, Rectangle monitorBounds)
     {
         try
         {
-            var sampleX = x - (int)Math.Round(10 * scale);
-            var sampleY = y + Math.Max(3, height / 2 - 2);
-            if (sampleX < monitorBounds.Left || sampleX >= monitorBounds.Right ||
+            var stripW = Math.Max(5, (int)Math.Round(24 * scale));
+            var sampleX = x - stripW - (int)Math.Round(6 * scale);
+            var sampleY = y + Math.Max(3, (int)Math.Round(5 * scale));
+            if (sampleX < monitorBounds.Left || sampleX + stripW >= monitorBounds.Right ||
                 sampleY < monitorBounds.Top || sampleY >= monitorBounds.Bottom)
                 return _pillForm.FallbackColor;
 
-            // Do not sample our own overlay if it is currently covering that pixel.
-            if (_pillForm.Visible && _pillForm.Bounds.Contains(sampleX, sampleY))
+            if (_pillForm.Visible && _pillForm.Bounds.Contains(sampleX + stripW / 2, sampleY))
                 return _pillForm.CurrentBackground;
 
-            using var bitmap = new Bitmap(1, 1);
+            using var bitmap = new Bitmap(stripW, 1);
             using (var g = Graphics.FromImage(bitmap))
-                g.CopyFromScreen(sampleX, sampleY, 0, 0, new Size(1, 1));
-            var pixel = bitmap.GetPixel(0, 0);
-            return Color.FromArgb(255, pixel.R, pixel.G, pixel.B);
+                g.CopyFromScreen(sampleX, sampleY, 0, 0, new Size(stripW, 1));
+
+            var rs = new int[5];
+            var gs = new int[5];
+            var bs = new int[5];
+            for (var i = 0; i < 5; i++)
+            {
+                var px = bitmap.GetPixel((i * (stripW - 1)) / 4, 0);
+                rs[i] = px.R;
+                gs[i] = px.G;
+                bs[i] = px.B;
+            }
+            Array.Sort(rs);
+            Array.Sort(gs);
+            Array.Sort(bs);
+            return Color.FromArgb(255, rs[2], gs[2], bs[2]);
         }
         catch
         {

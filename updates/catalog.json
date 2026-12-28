@@ -1,5 +1,39 @@
 [
   {
+    "version": "0.8.16",
+    "date": "2026-12-28",
+    "title": "Wippix Desktop 0.8.16 — macOS 27 Cursor, Refined Sounds, 3-Layer Depth & Performance Boost",
+    "summary": "Exact macOS 27 cursor theme across Wippix & Windows, redesigned harmonic sound effects & startup chime, Windows & shell performance boost, 3-layer Depth Lock Screen, Multi-Window Dock Picker, Top-Center Dynamic Pill, Mission Control, and Universal Clipboard sync.",
+    "sections": [
+      {
+        "title": "macOS 27 Cursor & Performance Boost",
+        "items": [
+          "Toggle the exact macOS 27 cursor system-wide across Wippix and Windows directly in Setup or Settings (with automatic backup & restore).",
+          "Windows & Shell Performance Boost removes menu lag, trims idle memory, and stops background snow rendering when off."
+        ]
+      },
+      {
+        "title": "Refined Sounds & Startup Chime",
+        "items": [
+          "Replaced every UI sound with crisp harmonic glass audio plus a new startup chime — with Sound Profile, Preview, and On/Off toggles in Settings & Setup."
+        ]
+      },
+      {
+        "title": "3-Layer Depth Lock Screen, Dock Picker & Dynamic Pill",
+        "items": [
+          "Height-first vertical stretched Lock Screen clock with 3-layer foreground subject cutout, monochrome Glass vs. opaque Solid mode, and fixed individual widget toggles.",
+          "Right-click any Dock app for a live multi-window switcher, press Alt+Up for Mission Control tiling, use the top-center Dynamic Pill for media, and send Windows clipboard to Wippix Launcher."
+        ]
+      }
+    ],
+    "notes": [
+      "macOS 27 Cursor: Exact macOS 27 mouse cursor across Wippix & Windows (Setup + Settings).",
+      "Refined Sounds: Redesigned UI sound effects and harmonic startup chime with Settings toggles.",
+      "Performance Boost: Zero-delay Windows menus, trimmed RAM, paused idle snow, and 5-point median titlebar sampling.",
+      "Lock Screen & Shell: 3-layer Depth Lock Screen, Multi-Window Dock picker, Dynamic Pill, Mission Control & Universal Clipboard."
+    ]
+  },
+  {
     "version": "0.8.14",
     "date": "2026-12-20",
     "title": "Wippix Desktop 0.8.14 — Christmas Edition & Wippix Connect",

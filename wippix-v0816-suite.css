@@ -1,0 +1,305 @@
+/* Wippix Desktop v0.8.16 — macOS 27 Cursors, 3-Layer Depth Lock Screen, Dynamic Pill, Dock Window Picker & Mission Control */
+
+/* 1. Exact macOS 27 High-DPI SVG Cursors inside the Wippix Shell */
+html[data-wippix-cursor="macos27"],
+html[data-wippix-cursor="macos27"] body {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 2.5L4 21.5L8.6 17.2L12.1 24.8L15 23.4L11.6 15.9L17.8 15.6Z' fill='%23101114' stroke='%23FFFFFF' stroke-width='1.9' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, default !important;
+}
+html[data-wippix-cursor="macos27"] a,
+html[data-wippix-cursor="macos27"] button,
+html[data-wippix-cursor="macos27"] [role="button"],
+html[data-wippix-cursor="macos27"] input[type="checkbox"],
+html[data-wippix-cursor="macos27"] input[type="range"],
+html[data-wippix-cursor="macos27"] select,
+html[data-wippix-cursor="macos27"] label {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M9.5 3.5a2 2 0 0 1 4 0v6.2a2 2 0 0 1 3.3.8 2 2 0 0 1 3.1 1.2 1.9 1.9 0 0 1 2.6 1.8v6c0 3.7-2.6 6-6.2 6h-3.4c-2.5 0-4.4-1.2-5.7-3.4l-2.6-4.4a1.9 1.9 0 0 1 3-2.2l1.9 1.8V3.5z' fill='%23FFFFFF' stroke='%2314161A' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 10 3, pointer !important;
+}
+html[data-wippix-cursor="macos27"] input[type="text"],
+html[data-wippix-cursor="macos27"] input[type="search"],
+html[data-wippix-cursor="macos27"] input[type="password"],
+html[data-wippix-cursor="macos27"] textarea {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M9 4h6M9 20h6M12 4v16' stroke='%23FFFFFF' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M9 4h6M9 20h6M12 4v16' stroke='%23121418' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 12 12, text !important;
+}
+
+/* 2. Top-Center Desktop Dynamic Pill (Now Playing + HUD + Connect Pings) */
+#wippixDynamicPill {
+  position: fixed;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9400;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  max-width: 340px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(16, 18, 26, 0.72);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 500;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), padding 220ms ease, max-width 240ms ease, opacity 180ms ease;
+  user-select: none;
+}
+#wippixDynamicPill.is-expanded {
+  height: 32px;
+  padding: 0 14px;
+  max-width: 420px;
+}
+#wippixDynamicPill.is-hud {
+  background: rgba(20, 24, 34, 0.86);
+  border-color: rgba(125, 211, 252, 0.42);
+}
+.wippix-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #30d158;
+  box-shadow: 0 0 8px rgba(48, 209, 88, 0.7);
+  flex-shrink: 0;
+}
+.wippix-pill-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 190px;
+}
+.wippix-pill-btn {
+  border: 0;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  padding: 0;
+  transition: background 140ms ease, transform 140ms ease;
+}
+.wippix-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: scale(1.08);
+}
+
+/* 3. Multi-Window Dock Context / Window Picker Popover */
+#wippixDockWindowMenu {
+  position: fixed;
+  z-index: 12000;
+  min-width: 248px;
+  max-width: 310px;
+  padding: 8px;
+  border-radius: 18px;
+  background: rgba(20, 22, 30, 0.86);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: wippixMenuPop 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes wippixMenuPop {
+  from { opacity: 0; transform: translateY(8px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.wippix-winmenu-head {
+  padding: 4px 8px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.wippix-winmenu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: transparent;
+  border: 0;
+  color: #f8fafc;
+  font-size: 12.5px;
+  text-align: left;
+  width: 100%;
+  transition: background 120ms ease;
+}
+.wippix-winmenu-row:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+.wippix-winmenu-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+.wippix-winmenu-mini {
+  display: inline-flex;
+  gap: 4px;
+}
+.wippix-winmenu-mini button {
+  border: 0;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 10px;
+  padding: 3px 6px;
+}
+.wippix-winmenu-mini button:hover {
+  background: rgba(10, 132, 255, 0.8);
+}
+.wippix-winmenu-mini button.is-danger:hover {
+  background: rgba(255, 69, 58, 0.85);
+}
+
+/* 4. Mission Control / Window Tiling Exposé Overlay */
+#wippixMissionControl {
+  position: fixed;
+  inset: 0;
+  z-index: 11500;
+  background: rgba(8, 12, 20, 0.62);
+  backdrop-filter: blur(26px) saturate(140%);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  display: flex;
+  flex-direction: column;
+  padding: 54px 36px 36px;
+  color: #fff;
+  animation: wippixMenuPop 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+#wippixMissionControl[hidden] { display: none !important; }
+.wippix-mc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.wippix-mc-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+.wippix-mc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  overflow-y: auto;
+  padding-bottom: 24px;
+}
+.wippix-mc-card {
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background 160ms ease, border-color 160ms ease;
+}
+.wippix-mc-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+.wippix-mc-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wippix-mc-card-sub {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.64);
+}
+.wippix-mc-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.wippix-mc-actions button {
+  flex: 1;
+  min-width: 56px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-radius: 10px;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.wippix-mc-actions button:hover {
+  background: rgba(10, 132, 255, 0.78);
+}
+
+/* 5. 1:1 iOS 27 / macOS 27 Vertical Stretched Clock & 3-Layer Depth Canvas on Desktop Lock Screen */
+#wippixLockDepthCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+  object-fit: cover;
+  transition: opacity 220ms ease;
+}
+#lockScreen.lock-depth-off #wippixLockDepthCanvas {
+  opacity: 0 !important;
+}
+#lockScreen .lock-time,
+#lockScreen #lockTime {
+  position: relative;
+  z-index: 3;
+  transform-origin: center top;
+  transform: scale(var(--wippix-lock-width, 0.94), var(--wippix-lock-stretch, 1.15)) translateY(var(--wippix-lock-offset-y, 0px)) !important;
+  font-stretch: condensed;
+  letter-spacing: -0.02em;
+  transition: transform 90ms ease-out;
+}
+#lockScreen.wippix-lock-solid #lockTime {
+  color: var(--wippix-lock-color, #ffffff) !important;
+  -webkit-text-fill-color: var(--wippix-lock-color, #ffffff) !important;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.36) !important;
+  opacity: 1 !important;
+}
+#lockScreen.wippix-lock-glass #lockTime {
+  color: rgba(248, 250, 255, 0.74) !important;
+  -webkit-text-fill-color: rgba(248, 250, 255, 0.74) !important;
+  -webkit-text-stroke: 1.1px rgba(255, 255, 255, 0.72) !important;
+  text-shadow: 0 8px 26px rgba(0, 0, 0, 0.28) !important;
+}
+#wippixLockStretchPill {
+  position: relative;
+  z-index: 8;
+  width: 48px;
+  height: 5px;
+  margin: 8px auto 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: ns-resize;
+  opacity: 0.22;
+  transition: opacity 240ms ease, width 180ms ease;
+}
+#wippixLockStretchPill:hover,
+#wippixLockStretchPill.is-dragging {
+  opacity: 0.92;
+  width: 64px;
+}
+
+/* 6. Performance Mode: trim heavy blur passes on lower-end GPUs for locked 120Hz */
+html[data-wippix-perf="boost"] .vignette {
+  display: none !important;
+}
+html[data-wippix-perf="boost"] #wippixSnowCanvas {
+  opacity: 0.75;
+}

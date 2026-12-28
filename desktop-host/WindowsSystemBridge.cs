@@ -1736,6 +1736,10 @@ public sealed class WindowsSystemBridge
             brightnessSupported = _brightnessSupported;
         }
 
+        var bluetoothEnabled = interfaces.Any(item =>
+            item.Description.Contains("Bluetooth", StringComparison.OrdinalIgnoreCase) &&
+            item.OperationalStatus == OperationalStatus.Up);
+
         var build = Environment.OSVersion.Version.Build;
         var osName = build >= 22000 ? "Windows 11" : "Windows 10";
 
@@ -1743,6 +1747,7 @@ public sealed class WindowsSystemBridge
         {
             wifiConnected,
             ethernetConnected,
+            bluetoothEnabled,
             batteryPercent,
             batteryCharging = power.BatteryChargeStatus.HasFlag(BatteryChargeStatus.Charging),
             hasBattery = batteryPercent.HasValue,
@@ -3075,6 +3080,14 @@ public sealed class WindowsSystemBridge
 
         return JsonSerializer.Serialize(new { id, name, icon, taskbarPinned = true });
     }
+
+    public string ApplyMacOS27CursorTheme(bool enabled) => MacOS27CursorAndPerf.ApplyMacOS27CursorTheme(enabled);
+
+    public bool IsMacOS27CursorThemeEnabled() => MacOS27CursorAndPerf.IsMacOS27CursorEnabled();
+
+    public string ApplyWindowsPerformanceBoost(bool enabled) => MacOS27CursorAndPerf.ApplyWindowsPerformanceBoost(enabled);
+
+    public string GetPerformanceBoostStatusJson() => MacOS27CursorAndPerf.GetPerformanceBoostStatusJson();
 
     public string GetNetworkAndBatteryDetailsJson()
     {

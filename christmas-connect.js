@@ -77,6 +77,7 @@
     document.documentElement.classList.toggle("wippix-christmas-lights", lightsEnabled);
     const snowBtn = document.getElementById("wippixMenubarSnowBtn");
     if (snowBtn) snowBtn.classList.toggle("active", snowEnabled || lightsEnabled);
+    window.__wippixSyncSnowLoop?.();
   }
 
   function initSnowCanvas() {
@@ -106,30 +107,44 @@
     window.addEventListener("resize", resize);
 
     let last = performance.now();
+    let rafId = 0;
     function tick(now) {
+      if (!snowEnabled || !ctx) {
+        rafId = 0;
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        return;
+      }
       const dt = Math.min(40, now - last);
       last = now;
-      if (snowEnabled && ctx) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        const t = now * 0.001;
-        for (const f of flakes) {
-          f.y = (f.y + f.speed * (dt / 16)) % 1.05;
-          f.x = (f.x + Math.sin(t + f.phase) * f.drift + 1) % 1;
-          const px = f.x * canvas.width;
-          const py = f.y * canvas.height;
-          ctx.beginPath();
-          ctx.arc(px, py, f.r * 2.1, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(220, 242, 255, ${f.alpha * 0.24})`;
-          ctx.fill();
-          ctx.beginPath();
-          ctx.arc(px, py, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
-          ctx.fill();
-        }
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const t = now * 0.001;
+      for (const f of flakes) {
+        f.y = (f.y + f.speed * (dt / 16)) % 1.05;
+        f.x = (f.x + Math.sin(t + f.phase) * f.drift + 1) % 1;
+        const px = f.x * canvas.width;
+        const py = f.y * canvas.height;
+        ctx.beginPath();
+        ctx.arc(px, py, f.r * 2.1, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(220, 242, 255, ${f.alpha * 0.24})`;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(px, py, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+        ctx.fill();
       }
-      requestAnimationFrame(tick);
+      rafId = requestAnimationFrame(tick);
     }
-    requestAnimationFrame(tick);
+    window.__wippixSyncSnowLoop = () => {
+      if (snowEnabled && !rafId) {
+        last = performance.now();
+        rafId = requestAnimationFrame(tick);
+      } else if (!snowEnabled && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    };
+    window.__wippixSyncSnowLoop();
   }
 
   function initHolidayLights() {
@@ -321,8 +336,9 @@
             <button type="button" class="wippix-btn-primary" id="wippixPairBtn">Pair</button>
           </div>
           <div class="wippix-pair-row">
-            <button type="button" class="wippix-btn-soft" id="wippixPingPhoneBtn">🔔 Ping Phone</button>
-            <button type="button" class="wippix-btn-soft" id="wippixHolidayGreetBtn">🎄 Merry Christmas!</button>
+            <button type="button" class="wippix-btn-soft" id="wippixPingPhoneBtn">🔔 Ping</button>
+            <button type="button" class="wippix-btn-soft" id="wippixSendClipBtn">📋 Send Clipboard</button>
+            <button type="button" class="wippix-btn-soft" id="wippixHolidayGreetBtn">🎄 Greet</button>
           </div>
         </div>
         <div class="wippix-chat-list" id="wippixChatList"></div>
@@ -385,6 +401,27 @@
     });
     document.getElementById("wippixPingPhoneBtn")?.addEventListener("click", () => {
       sendConnectMessage("🔔 Ping from Wippix Desktop!", "ping");
+      window.playWippixSound?.("ping");
+    });
+    document.getElementById("wippixSendClipBtn")?.addEventListener("click", async () => {
+      try {
+        const host = window.chrome?.webview?.hostObjects?.wippixSystem;
+        let text = "";
+        if (host && typeof host.GetClipboardText === "function") {
+          text = String(await host.GetClipboardText() || "").trim();
+        } else if (navigator.clipboard?.readText) {
+          text = String(await navigator.clipboard.readText() || "").trim();
+        }
+        if (!text) {
+          showToast("📋 Clipboard is empty");
+          return;
+        }
+        await sendConnectMessage(`[CLIPBOARD] ${text.slice(0, 800)}`, "clipboard");
+        window.playWippixSound?.("pop");
+        showToast("📋 Sent Windows clipboard to Wippix Launcher");
+      } catch {
+        showToast("📋 Could not read clipboard");
+      }
     });
     document.getElementById("wippixHolidayGreetBtn")?.addEventListener("click", () => {
       sendConnectMessage("🎄 Merry Christmas from Wippix Desktop!", "chat");
