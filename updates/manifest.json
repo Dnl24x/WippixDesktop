@@ -1,9 +1,9 @@
 {
   "product": "Wippix Desktop",
   "channel": "beta",
-  "latestVersion": "0.8.17",
+  "latestVersion": "0.8.17.1",
   "minimumSupportedVersion": "0.1.0",
-  "publishedAt": "2026-12-28",
-  "notes": "Wippix Desktop 0.8.17: hotfix removing duplicate top pill behind Dynamic Island and fixing Lock Screen wallpaper overlay artifacts.",
+  "publishedAt": "2027-01-01",
+  "notes": "Wippix Desktop 0.8.17.1 Hotfix: fixed Windows 10 (build 19041+) and Windows 11 System Restore point creation during setup — removed the Windows 11-only build check, added automatic System Protection & VSS service activation, temporary 24-hour cooldown bypass, WMI SystemRestore fallback, detailed restore-point logging, and a safe backup-protected fallback prompt if blocked by Group Policy.",
   "releaseUrl": "https://github.com/Dnl24x/Desktop/releases"
 }

@@ -569,9 +569,8 @@
   }
 
   async function showUpdatedSplash(versionLabel) {
-    const cleanVer = String(versionLabel || window.WIPPIX_VERSION || "0.7.13").replace(/^v/i, "");
-    const parts = cleanVer.split(".");
-    const displayVer = parts.length >= 3 ? parts.slice(0, 3).join(".") : cleanVer;
+    const cleanVer = String(versionLabel || window.WIPPIX_VERSION || "0.8.17.1").replace(/^v/i, "");
+    const displayVer = cleanVer;
     const photo = localStorage.getItem(PHOTO_KEY) || "";
 
     // Load the real latest What's New notes from bundled updates/catalog.json

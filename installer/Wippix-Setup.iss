@@ -1,7 +1,7 @@
 ; Wippix Desktop Skin installer
 #define MyAppName "Wippix Desktop"
 #ifndef MyAppVersion
-  #define MyAppVersion "0.8.17"
+  #define MyAppVersion "0.8.17.1"
 #endif
 #define MyAppPublisher "Dnl24x"
 
@@ -149,7 +149,14 @@ begin
         RaiseException('Windows System Restore point creation was not approved or could not be started. Wippix has not applied appearance changes.');
   
       if ResultCode <> 0 then
-        RaiseException('Windows could not create a System Restore point. Setup has stopped before applying Wippix. Check System Protection and try again.');
+      begin
+        if MsgBox(
+          'Windows could not create a System Restore point (System Protection may be disabled by Group Policy or low disk space).' + #13#10 + #13#10 +
+          'Wippix will still automatically back up your Windows appearance settings, cursor, and wallpaper to %LOCALAPPDATA%\WippixSkin\Backups so you can revert anytime.' + #13#10 + #13#10 +
+          'Continue installing Wippix Desktop {#MyAppVersion} without a Windows Restore Point?',
+          mbConfirmation, MB_YESNO or MB_DEFBUTTON2) <> IDYES then
+          RaiseException('Setup stopped before applying Wippix. See %LOCALAPPDATA%\WippixSkin\Logs\restore-point.log for details.');
+      end;
   
   
     end;

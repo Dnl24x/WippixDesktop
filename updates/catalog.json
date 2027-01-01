@@ -1,5 +1,32 @@
 [
   {
+    "version": "0.8.17.1",
+    "date": "2027-01-01",
+    "title": "Wippix Desktop 0.8.17.1 — Windows 10 & 11 Restore Point Hotfix",
+    "summary": "Fixed installer System Restore point creation on both Windows 10 and Windows 11 so setup no longer fails when System Protection is off, on Windows 10 builds, or during Windows' 24-hour restore-point cooldown.",
+    "sections": [
+      {
+        "title": "Windows 10 & 11 Restore Point Fix",
+        "items": [
+          "Removed the accidental Windows 11-only build check (22000+) from Create-WindowsRestorePoint.ps1 so Windows 10 (build 19041+) and Windows 11 both work seamlessly.",
+          "Automatically enables System Protection on the system drive and ensures Volume Shadow Copy (VSS/swprv) services are ready before creating the restore point.",
+          "Temporarily bypasses Windows' 24-hour restore-point frequency limit (and restores your original registry value right after) plus adds a direct WMI SystemRestore fallback."
+        ]
+      },
+      {
+        "title": "Safe Fallback & Diagnostics",
+        "items": [
+          "Writes detailed diagnostics to %LOCALAPPDATA%\\WippixSkin\\Logs\\restore-point.log and offers a safe backup-protected confirmation prompt if System Restore is disabled by Group Policy."
+        ]
+      }
+    ],
+    "notes": [
+      "Windows 10 & 11 Support: Fixed System Restore point creation failing on Windows 10 (build 19041+) and fresh Windows 11 installs.",
+      "Auto-Protection & Cooldown Fix: Automatically enables System Protection, wakes VSS, bypasses the 24h cooldown temporarily, and includes a WMI fallback.",
+      "Safe Policy Fallback: Logs details to restore-point.log and lets you continue safely with Wippix's built-in appearance backup if System Restore is blocked by policy."
+    ]
+  },
+  {
     "version": "0.8.16",
     "date": "2026-12-28",
     "title": "Wippix Desktop 0.8.16 — macOS 27 Cursor, Refined Sounds, 3-Layer Depth & Performance Boost",
